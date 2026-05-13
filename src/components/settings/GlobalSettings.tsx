@@ -1,6 +1,5 @@
-import React from "react";
 import type { GlobalConfig } from "@/types";
-import { KeyRound, Zap, Settings } from "lucide-react";
+import { KeyRound, Zap, Settings, BrainCircuit } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -51,8 +50,8 @@ export const GlobalSettings = ({ config, updateConfig }: GlobalSettingsProps) =>
               <Label className="font-bold text-lg uppercase tracking-wide">服务提供商 (Provider)</Label>
               <Select
                 value={config.apiProvider}
-                onValueChange={(val: "openai" | "anthropic") =>
-                  updateConfig({ ...config, apiProvider: val })
+                onValueChange={(val) =>
+                  updateConfig({ ...config, apiProvider: val as "openai" | "anthropic" })
                 }
               >
                 <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
@@ -151,9 +150,9 @@ export const GlobalSettings = ({ config, updateConfig }: GlobalSettingsProps) =>
               <Label className="font-bold text-lg uppercase tracking-wide">全局默认发送策略</Label>
               <Select
                 value={config.defaultSendStrategy}
-                onValueChange={(
-                  val: "clipboard" | "idle_send" | "force_send"
-                ) => updateConfig({ ...config, defaultSendStrategy: val })}
+                onValueChange={(val) =>
+                  updateConfig({ ...config, defaultSendStrategy: val as "clipboard" | "idle_send" | "force_send" })
+                }
               >
                 <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-auto py-4 font-bold focus:ring-0">
                   <SelectValue placeholder="选择策略">
@@ -221,6 +220,68 @@ export const GlobalSettings = ({ config, updateConfig }: GlobalSettingsProps) =>
                 自动化发送需要短暂接管鼠标焦点，请根据您的工作习惯合理选择。
               </p>
             </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-card brutalist-border brutalist-shadow rounded-none">
+          <CardHeader className="border-b-4 border-border bg-muted p-6">
+            <CardTitle className="flex items-center gap-3 text-2xl font-black text-foreground uppercase">
+              <div className="p-2 bg-primary text-primary-foreground brutalist-border">
+                <BrainCircuit size={24} />
+              </div>
+              记忆提取策略 (Auto-Capture)
+            </CardTitle>
+            <CardDescription className="font-bold text-foreground/80 mt-2">定义 AI 提取历史会话并写入本地记忆库的时机</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-8 p-6">
+            <div className="space-y-4">
+              <Label className="font-bold text-lg uppercase tracking-wide">提取触发模式</Label>
+              <Select
+                value={config.memoryStrategy || "batch"}
+                onValueChange={(val) => updateConfig({ ...config, memoryStrategy: val as "idle" | "batch" })}
+              >
+                <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
+                  <SelectValue placeholder="选择模式">
+                    {config.memoryStrategy === "idle" ? "策略 A: 会话空闲期触发" : "策略 B: 定时批处理 (推荐)"}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="brutalist-border brutalist-shadow rounded-none font-bold">
+                  <SelectItem value="idle" label="策略 A: 会话空闲期触发">
+                    策略 A: 会话空闲期触发
+                  </SelectItem>
+                  <SelectItem value="batch" label="策略 B: 定时批处理 (推荐)">
+                    策略 B: 定时批处理 (推荐)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {config.memoryStrategy === "idle" && (
+              <div className="space-y-3">
+                <Label className="font-bold text-lg uppercase tracking-wide">空闲超时 (分钟)</Label>
+                <Input
+                  type="number"
+                  min="1"
+                  className="bg-background brutalist-border brutalist-shadow-sm rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                  value={config.idleTimeoutMinutes || 5}
+                  onChange={(e) => updateConfig({ ...config, idleTimeoutMinutes: parseInt(e.target.value, 10) || 5 })}
+                />
+                <p className="text-xs text-muted-foreground font-bold">当会话停止达到设定分钟数后，自动触发记忆提取。</p>
+              </div>
+            )}
+
+            {(config.memoryStrategy === "batch" || !config.memoryStrategy) && (
+              <div className="space-y-3">
+                <Label className="font-bold text-lg uppercase tracking-wide">定时处理时间</Label>
+                <Input
+                  type="time"
+                  className="bg-background brutalist-border brutalist-shadow-sm rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                  value={config.batchTime || "03:00"}
+                  onChange={(e) => updateConfig({ ...config, batchTime: e.target.value })}
+                />
+                <p className="text-xs text-muted-foreground font-bold">每天在设定时间（如凌晨 3 点），批量提取当天的会话记忆。</p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

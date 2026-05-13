@@ -1,4 +1,3 @@
-import React from "react";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 
 import { useConfig } from "./hooks/useConfig";
@@ -6,6 +5,7 @@ import { Sidebar } from "./components/layout/Sidebar";
 import { GlobalSettings } from "./components/settings/GlobalSettings";
 import { ContactStrategy } from "./components/settings/ContactStrategy";
 import { SemiAutoModal } from "./components/SemiAutoModal";
+import { MemoryReviewModal } from "./components/MemoryReviewModal";
 
 export default function App() {
   const { config, updateConfig, loading } = useConfig();
@@ -48,6 +48,9 @@ export default function App() {
 
       {/* 半自动模式消息弹窗 */}
       <SemiAutoModal />
+
+      {/* 记忆审查面板 */}
+      <MemoryReviewModal />
     </Tabs>
   );
 }

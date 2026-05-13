@@ -28,6 +28,9 @@ export interface GlobalConfig {
   modelName: string;
   temperature?: number; // 大模型温度，0.0 - 2.0
   defaultSendStrategy: 'clipboard' | 'idle_send' | 'force_send';
+  memoryStrategy?: 'idle' | 'batch';
+  idleTimeoutMinutes?: number;
+  batchTime?: string;
   contacts: ContactConfig[];
 }
 

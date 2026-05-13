@@ -2,14 +2,19 @@ import { ipcMain } from 'electron';
 import { MessageListener } from '../MessageListener.js';
 import { LLMService } from '../llmService.js';
 import { AutomationEngine } from '../AutomationEngine.js';
+import { MemoryManager } from '../MemoryManager.ts';
+import { db } from '../database.ts';
 
-export const defaultGlobalConfig = {
+const defaultGlobalConfig = {
   apiProvider: 'openai',
   apiKey: '',
   apiUrl: '',
   modelName: 'gpt-4o',
   temperature: 0.7,
   defaultSendStrategy: 'clipboard',
+  memoryStrategy: 'batch',
+  idleTimeoutMinutes: 5,
+  batchTime: '03:00',
   contacts: [
     {
       id: '李永康',
@@ -53,16 +58,37 @@ export function setupIpcHandlers(store) {
       return { success: false, error: error.message };
     }
   });
+
+  // Memory endpoints
+  ipcMain.handle('get-pending-memories', async () => {
+    return await db.getPendingMemories();
+  });
+
+  ipcMain.handle('approve-memory', async (_, id) => {
+    await db.updateEpisodicMemoryStatus(id, 'approved');
+    return true;
+  });
+
+  ipcMain.handle('reject-memory', async (_, id) => {
+    await db.updateEpisodicMemoryStatus(id, 'rejected');
+    return true;
+  });
 }
 
 export function setupWorkflow(store, getMainWindow) {
   const messageListener = new MessageListener();
   messageListener.start();
 
+  const memoryManager = new MemoryManager(store);
+  memoryManager.start();
+
   messageListener.on('message', async (msg) => {
     console.log('\n----------------------------------------');
     console.log(`[Main Process] 收到系统通知转发: 发件人: ${msg.sender}, 内容: ${msg.content}`);
     
+    // Notify memory manager for idle strategy
+    memoryManager.onNewMessage(msg.senderId || msg.sender);
+
     const config = store.get('config') || defaultGlobalConfig;
     
     // 查找该联系人是否在配置列表中，且已启用规则

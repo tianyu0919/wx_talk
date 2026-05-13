@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import type { GlobalConfig } from "../types";
 
 // 获取 electron ipcRenderer
@@ -28,6 +28,8 @@ export const useConfig = () => {
   const [config, setConfig] = useState<GlobalConfig>(initialConfig);
   const [loading, setLoading] = useState(true);
 
+  const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   useEffect(() => {
     let isMounted = true;
     if (ipcRenderer) {
@@ -49,12 +51,29 @@ export const useConfig = () => {
     };
   }, []);
 
-  const updateConfig = (newConfig: GlobalConfig) => {
+  const updateConfig = useCallback((newConfig: GlobalConfig) => {
     setConfig(newConfig);
-    if (ipcRenderer) {
-      ipcRenderer.invoke("set-config", newConfig);
+    
+    // Debounce the IPC call to prevent stuttering when typing in inputs
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
     }
-  };
+    
+    saveTimerRef.current = setTimeout(() => {
+      if (ipcRenderer) {
+        ipcRenderer.invoke("set-config", newConfig);
+      }
+    }, 500); // 500ms debounce
+  }, []);
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) {
+        clearTimeout(saveTimerRef.current);
+      }
+    };
+  }, []);
 
   return { config, updateConfig, loading };
 };

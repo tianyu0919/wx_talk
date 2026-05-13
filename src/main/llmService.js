@@ -29,7 +29,7 @@ export class LLMService {
       systemPrompt += `请严格遵守上述关系状态和语气边界来生成回复。`;
     }
 
-    const temperature = typeof config.temperature === 'number' ? config.temperature : 0.7;
+    const temperature = typeof config.temperature === 'number' ? Math.min(Math.max(config.temperature, 0), 1.5) : 0.7;
 
     try {
       if (config.apiProvider === 'openai') {
@@ -77,6 +77,95 @@ export class LLMService {
     }
 
     return '【系统提示：不支持的模型服务商】';
+  }
+
+  static async extractMemory(chatHistory, contactName, config) {
+    if (!config.apiKey) {
+      console.error('[LLMService] API Key 未配置，跳过记忆提取。');
+      return null;
+    }
+
+    const extractionPrompt = `你是一个专业的心理学和记忆提取专家。
+请分析下面提供的我和【${contactName}】的最新聊天记录。
+你需要提取出有价值的记忆片段（Episodic Memories），并更新我们之间的关系状态（Relationship State）和边界控制（Tone Boundary）。
+
+重要指示 (Write Guard 分级)：
+你需要为每个提取出的记忆片段分配一个敏感级别 (level)：
+- Level 1 (客观事实)：对方换了工作、买了新车、昨天加班等纯客观事件。
+- Level 2 (主观/敏感/隐私/情感)：对方的情感变化暗示、对我态度的转变、涉及疾病/财务等隐私、或者对未来的暧昧推测。
+
+请严格返回合法的 JSON 格式，结构如下：
+{
+  "relationshipState": "一句话概括当前关系状态",
+  "toneBoundary": "一句话概括回复时的语气边界",
+  "memories": [
+    {
+      "summary": "记忆摘要描述",
+      "importance": 0.8, // 0.0 - 1.0 之间的重要性评分
+      "emotionalTone": "友好/生气/平淡等",
+      "level": 1 // 或 2
+    }
+  ]
+}
+
+聊天记录如下：
+----------------
+${chatHistory}
+----------------
+`;
+
+    try {
+      let resultText = '';
+      if (config.apiProvider === 'openai') {
+        const openaiConfig = { apiKey: config.apiKey };
+        if (config.apiUrl && config.apiUrl.trim() !== '') {
+          openaiConfig.baseURL = config.apiUrl;
+        }
+        const openai = new OpenAI(openaiConfig);
+        
+        const response = await openai.chat.completions.create({
+          model: config.modelName || 'gpt-4o',
+          messages: [
+            { role: 'user', content: extractionPrompt }
+          ],
+          temperature: 0.2,
+          response_format: { type: "json_object" }
+        });
+
+        resultText = response.choices[0].message.content || '';
+      } else if (config.apiProvider === 'anthropic') {
+        const anthropicConfig = { apiKey: config.apiKey };
+        if (config.apiUrl && config.apiUrl.trim() !== '') {
+          anthropicConfig.baseURL = config.apiUrl;
+        }
+        const anthropic = new Anthropic(anthropicConfig);
+        
+        const response = await anthropic.messages.create({
+          model: config.modelName || 'claude-3-5-sonnet-20240620',
+          messages: [
+            { role: 'user', content: extractionPrompt + '\n请务必只输出 JSON，不要输出任何其他文本。' }
+          ],
+          max_tokens: 1024,
+          temperature: 0.2,
+        });
+
+        const textBlock = response.content.find(block => block.type === 'text');
+        resultText = textBlock && textBlock.type === 'text' ? textBlock.text : '';
+      }
+
+      let cleanedText = resultText.trim();
+      if (cleanedText.startsWith('\`\`\`json')) {
+        cleanedText = cleanedText.replace(/^\`\`\`json/, '').replace(/\`\`\`$/, '').trim();
+      } else if (cleanedText.startsWith('\`\`\`')) {
+        cleanedText = cleanedText.replace(/^\`\`\`/, '').replace(/\`\`\`$/, '').trim();
+      }
+
+      const parsed = JSON.parse(cleanedText);
+      return parsed;
+    } catch (error) {
+      console.error('[LLMService] 记忆提取失败:', error);
+      return null;
+    }
   }
 
   /**

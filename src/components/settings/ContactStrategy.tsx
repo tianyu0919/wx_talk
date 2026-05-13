@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import type { GlobalConfig } from "@/types";
 import { UserCheck, Sparkles, Zap, Trash2, UploadCloud, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,6 @@ import {
   Card,
   CardContent,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import {
@@ -39,7 +38,12 @@ export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) 
     try {
       const text = await file.text();
       // 调用 IPC 进行大模型分析
-      const response = await window.electronRequire('electron').ipcRenderer.invoke('analyze-chat-history', {
+      const windowObj = window as any;
+      if (!windowObj.require) {
+        alert('需要在 Electron 环境下运行此功能');
+        return;
+      }
+      const response = await windowObj.require('electron').ipcRenderer.invoke('analyze-chat-history', {
         fileContent: text,
         contactName: config.contacts[idx].id,
         config: config
@@ -66,20 +70,20 @@ export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) 
     }
   };
 
-  const updateContact = (idx: number, updates: Partial<typeof config.contacts[0]>) => {
+  const updateContact = useCallback((idx: number, updates: Partial<typeof config.contacts[0]>) => {
     const newContacts = [...config.contacts];
     newContacts[idx] = { ...newContacts[idx], ...updates };
     updateConfig({ ...config, contacts: newContacts });
-  };
+  }, [config, updateConfig]);
 
-  const removeContact = (idx: number) => {
+  const removeContact = useCallback((idx: number) => {
     if (window.confirm(`确定要删除联系人 "${config.contacts[idx].id}" 的策略吗？此操作不可恢复。`)) {
       const newContacts = config.contacts.filter((_, i) => i !== idx);
       updateConfig({ ...config, contacts: newContacts });
     }
-  };
+  }, [config, updateConfig]);
 
-  const addContact = () => {
+  const addContact = useCallback(() => {
     const newContact = {
       id: `新联系人_${Date.now().toString().slice(-4)}`,
       enabled: true,
@@ -90,7 +94,7 @@ export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) 
       relationship: { relationship_state: "", tone_boundary: "", recent_context: "" }
     };
     updateConfig({ ...config, contacts: [...config.contacts, newContact] });
-  };
+  }, [config, updateConfig]);
   return (
     <div className="space-y-12 mt-0">
       <div className="flex items-end justify-between mb-12 border-b-4 border-border pb-6">
@@ -184,9 +188,11 @@ export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) 
                     介入模式
                   </Label>
                   <Select 
-                    value={contact.mode} 
-                    onValueChange={(val: "auto" | "semi-auto") => updateContact(idx, { mode: val })}
-                  >
+                      value={contact.mode} 
+                      onValueChange={(val) =>
+                        updateContact(idx, { ...contact, mode: val as "auto" | "semi-auto" })
+                      }
+                    >
                     <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
                       <SelectValue placeholder="选择模式">
                         {contact.mode === "auto"
@@ -212,10 +218,12 @@ export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) 
                     <Zap size={18} className="text-primary" />
                     策略越权
                   </Label>
-                  <Select 
-                    value={contact.sendStrategy || "global"} 
-                    onValueChange={(val: "global" | "clipboard" | "idle_send" | "force_send") => updateContact(idx, { sendStrategy: val })}
-                  >
+                  <Select
+                      value={contact.sendStrategy || "global"}
+                      onValueChange={(val) =>
+                        updateContact(idx, { ...contact, sendStrategy: val as "global" | "clipboard" | "idle_send" | "force_send" })
+                      }
+                    >
                     <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
                       <SelectValue placeholder="选择策略">
                         {contact.sendStrategy === "clipboard"

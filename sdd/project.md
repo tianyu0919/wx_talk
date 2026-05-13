@@ -1,7 +1,8 @@
 # Project SSD Registry
 
 ## Active Specifications
-- [wechat-ai-assistant](./specs/wechat-ai-assistant/spec.md) - pending
+- [weflow-memory-integration](specs/weflow-memory-integration/spec.md) - completed
+- [wechat-ai-assistant](./specs/wechat-ai-assistant/spec.md) - completed
 
 ## Archived
 - none

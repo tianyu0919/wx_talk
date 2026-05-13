@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ContactProfile {
+  id               String   @id
+  facts            String   // Stored as JSON string
+  preferences      String   // Stored as JSON string
+  sensitive_topics String   // Stored as JSON string
+  updated_at       DateTime @default(now()) @updatedAt
+}
+
+model RelationshipState {
+  id                 String   @id
+  relationship_state String
+  tone_boundary      String
+  recent_context     String?
+  updated_at         DateTime @default(now()) @updatedAt
+}
+
+model EpisodicMemory {
+  id                 Int      @id @default(autoincrement())
+  contact_id         String
+  summary            String
+  importance         Float    @default(0.5)
+  emotional_tone     String?
+  source_message_ids String?  // Stored as JSON string array
+  status             String   @default("pending_review") // 'approved', 'pending_review', 'rejected'
+  created_at         DateTime @default(now())
+}
+
+model OpenLoops {
+  id                 Int      @id @default(autoincrement())
+  contact_id         String
+  content            String
+  deadline           DateTime?
+  status             String   @default("open") // 'open', 'closed'
+  source_message_ids String?  // Stored as JSON string array
+  created_at         DateTime @default(now())
+}

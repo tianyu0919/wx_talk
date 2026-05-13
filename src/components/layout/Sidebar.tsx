@@ -1,4 +1,3 @@
-import React from "react";
 import { Bot, Shield, Settings, MessageSquare } from "lucide-react";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 
