@@ -1,0 +1,2996 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: **/node_modules/**, **/dist/**, **/build/**, sdd/**, **/*.svg, **/*.png, **/*.jpg, .agents/**, public/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.ai/
+  architecture.md
+  business.md
+  changelog.md
+  prompt_entry.md
+src/
+  components/
+    layout/
+      Sidebar.tsx
+    settings/
+      ContactStrategy.tsx
+      GlobalSettings.tsx
+    ui/
+      badge.tsx
+      button.tsx
+      card.tsx
+      input.tsx
+      label.tsx
+      select.tsx
+      switch.tsx
+      tabs.tsx
+      textarea.tsx
+    SemiAutoModal.tsx
+  hooks/
+    useConfig.ts
+  lib/
+    utils.ts
+  main/
+    ipc/
+      index.js
+    AutomationEngine.js
+    AutomationEngine.ts
+    llmService.js
+    macNotificationReader.js
+    MessageListener.js
+    MessageListener.ts
+  types/
+    index.ts
+  App.tsx
+  index.css
+  main.tsx
+.gitignore
+Agents.md
+components.json
+eslint.config.js
+index.html
+knip.json
+main.js
+package.json
+README.md
+skills-lock.json
+test_db.js
+tsconfig.app.json
+tsconfig.json
+tsconfig.node.json
+vite.config.ts
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".ai/architecture.md">
+# 架构与技术栈蓝图 (Architecture Map)
+
+## 🛠️ 核心技术栈
+
+* **核心框架**: Electron (Node.js 后端) + Vite (前端构建) + React 19
+
+* **语言**: TypeScript (主要) + JavaScript (主进程部分模块)
+
+* **UI 框架**: TailwindCSS v4 + shadcn/ui + Framer Motion
+
+* **数据库/存储**: `electron-store` (配置持久化), `sql.js` (读取 macOS SQLite 数据库)
+
+* **AI 驱动**: `@anthropic-ai/sdk`, `openai`
+
+* **桌面自动化**: `@nut-tree/nut-js` (模拟键盘/鼠标), `node-notifier`
+
+## 📂 核心目录结构映射 (Repo Map)
+
+```text
+/wx_talk
+├── main.js                  # Electron 主入口
+├── package.json             # 依赖与脚本
+├── sdd/                     # 早期设计文档与规范 (历史参考)
+├── .ai/                     # 🧠 专属 AI 的上下文知识库
+└── src/                     # 核心源码
+    ├── main/                # 🖥️ Electron 主进程 (后端)
+    │   ├── ipc/             # IPC 通信控制器目录
+    │   ├── MessageListener.js/ts # 核心服务：消息监听与分发
+    │   ├── macNotificationReader.js # 核心组件：轮询读取 macOS 通知 SQLite
+    │   ├── llmService.js    # AI 服务：封装大模型 API 调用
+    │   └── AutomationEngine.js/ts # 自动化引擎：模拟键鼠发送微信
+    ├── renderer/            # 🌐 前端渲染进程页面
+    ├── components/          # 🧩 前端 React 组件
+    │   ├── ui/              # shadcn 基础 UI 组件 (不要手动修改，通过 CLI 添加)
+    │   ├── layout/          # 布局组件 (如 Sidebar)
+    │   └── settings/        # 设置面板组件 (全局设置、联系人策略)
+    ├── hooks/               # React Hooks (如 useConfig)
+    ├── lib/                 # 前端工具库 (utils.ts)
+    └── types/               # TypeScript 类型定义
+```
+
+## 🔄 进程通信机制 (IPC)
+
+前端 (React) 与后端 (Electron) 之间通过 IPC 进行通信。
+
+* **配置数据流**: 前端通过 IPC 获取和保存 `electron-store` 中的配置。
+
+* **消息事件流**: 主进程的 `MessageListener` 捕获到新消息后，通过 `mainWindow.webContents.send('new-message', msg)` 推送给前端。
+
+* **自动化控制**: 前端点击“发送”时，通过 IPC 调用 `AutomationEngine`。
+
+## ⚠️ 架构约束与规范
+
+1. **纯前端逻辑 vs 系统级逻辑**:
+
+   * 任何涉及文件读写、数据库读取、键鼠模拟的操作，**必须**写在 `src/main/` 并在主进程执行，通过 IPC 暴露给前端。
+
+   * 前端只负责 UI 渲染和配置组装。
+2. **组件引入规范**:
+
+   * 前端样式采用 Tailwind，合并类名必须使用 `src/lib/utils.ts` 中的 `cn()` 方法。
+</file>
+
+<file path=".ai/business.md">
+# 业务逻辑蓝图 (Business Logic)
+
+本项目是一个微信 AI 助手，核心目标是：**无侵入地捕获微信消息 -> 结合 AI 思考 -> 自动或半自动回复**。
+
+## 🌊 核心数据流 (Data Flow)
+
+```mermaid
+[微信收到消息] 
+   --> 触发 macOS 系统通知 
+   --> 写入 macOS 系统通知 SQLite 数据库
+   --> `MacNotificationReader` 轮询数据库并解析 bplist 提取发送者和内容
+   --> `MessageListener` 接收到消息
+   --> 匹配 `ContactStrategy` (联系人策略配置)
+       ├── 策略为“忽略”: 丢弃
+       ├── 策略为“半自动”: 
+       │   --> 交给 `llmService` 生成回复建议
+       │   --> 推送到前端 UI `SemiAutoModal.tsx` 展示
+       │   --> 用户点击“直接发送” -> 调用 `AutomationEngine`
+       └── 策略为“全自动”:
+           --> 交给 `llmService` 生成回复
+           --> 直接调用 `AutomationEngine` 模拟键鼠发送
+```
+
+## 🧩 核心模块职责说明
+
+### 1. 消息捕获模块 (`macNotificationReader.js`)
+- **原理**：微信桌面版没有开放 API。我们通过读取 macOS 的 `com.apple.notificationcenter` 数据库来间接获取消息。
+- **关键逻辑**：
+  - 定位 SQLite 路径（`getconf DARWIN_USER_DIR` + `/com.apple.notificationcenter/db2/db`）。
+  - 使用 `fs.readFileSync` 和 `sql.js` 轮询 `com.tencent.xinWeChat` 的最新记录。
+  - 使用 `bplist-parser` 解析 Apple 二进制 Plist 格式，提取 `req.titl` (发送者) 和 `req.body` (内容)。
+
+### 2. AI 思考模块 (`llmService.js`)
+- **原理**：根据用户在前端配置的 System Prompt 和大模型 API Key（支持 OpenAI/Anthropic 格式），组装对话上下文，请求大模型。
+
+### 3. 自动化发送模块 (`AutomationEngine.ts/js`)
+- **原理**：因为微信没有发送 API，采用 `@nut-tree/nut-js` 库模拟真实人类操作。
+- **关键逻辑**：
+  1. 通过 node-notifier 唤起微信窗口（或模拟快捷键聚焦微信）。
+  2. 模拟键盘输入（将 AI 生成的文本写入剪贴板并 Cmd+V 粘贴）。
+  3. 模拟按下 `Enter` 键发送。
+
+### 4. 前端配置中心 (`src/components/settings/`)
+- **GlobalSettings**: 配置大模型 API 密钥、基础系统提示词、自动化延迟等。
+- **ContactStrategy**: 为不同联系人设置不同的处理级别（黑名单、仅提示、半自动、全自动）。
+</file>
+
+<file path=".ai/changelog.md">
+# 变更与待办日志 (Changelog & Todo)
+
+在这个文件中，AI 将记录重要的 Bug、待解决的技术债以及历史重大变更。
+这相当于 AI 的“短期记忆”与“交接文档”。
+
+## 🐛 待修复 Bug (Known Issues)
+
+### 1. `MacNotificationReader` 找不到通知数据库文件
+- **报错信息**: `[MacNotificationReader] 找不到通知数据库文件，请检查系统版本。`
+- **问题分析**:
+  - 当前系统为 macOS 15.x (Sequoia)，版本号 26.4.1。
+  - 当前代码使用 `getconf DARWIN_USER_DIR` 来定位数据库。但在较新的 macOS 版本中，系统启用了极其严格的 SIP (System Integrity Protection) 限制，甚至在终端中执行 `find` 都会报 `Operation not permitted`。
+  - **根本原因**: 可能是由于 macOS 版本更新导致路径发生变更，或者是 Node.js 进程没有被赋予“完全磁盘访问权限 (Full Disk Access)”。
+- **下一步解决建议**:
+  1. 验证新版 macOS 通知数据库的具体挂载路径（可能在 `/private/var/folder/...` 下隐藏更深）。
+  2. 考虑在前端 UI 提供明确的引导，教用户如何赋予 App `Full Disk Access` 权限。
+  3. 如果 SQLite 读取彻底被封死，可能需要研究备用方案（如 AppleScript 桥接读取、Accessibility API 监听微信窗口 UI 树）。
+
+## 📝 历史变更记录 (Changelog)
+
+- **[2026-05-13]**: 初始化 AI 上下文蓝图 (`.ai/` 目录)。拆分了架构、业务和待办日志，以便后续 AI 能够以“懒加载”方式快速理解项目结构。
+</file>
+
+<file path=".ai/prompt_entry.md">
+# AI Context Entry (AI 知识库与架构入口)
+
+Hello AI! 当你被邀请到这个项目，或者被要求修改某项功能时，请**务必首先阅读本文件**。
+这里是 `wechat-ai-assistant` (微信 AI 助手) 项目的全局上下文蓝图。
+
+## 📌 项目定位
+这是一个基于 **Electron + React + Vite** 构建的桌面端微信 AI 自动回复工具。
+它通过读取 macOS 的系统通知来捕获微信消息，经过大语言模型（LLM）处理后，通过桌面自动化或 UI 交互来实现自动/半自动的回复。
+
+## 🗺️ 架构蓝图导航
+为了避免你迷失在代码细节中，我把核心的架构和业务逻辑拆分成了以下子蓝图。请根据你要完成的任务，按需读取（懒加载）：
+
+1. **[架构与技术栈蓝图 (Architecture Map)](./architecture.md)**
+   - **适用场景**: 当你需要新建文件、修改构建配置、了解前后端（主进程/渲染进程）通信机制时阅读。
+   - **内容**: 目录结构、依赖关系、IPC 通信规范、UI 组件库规范。
+
+2. **[业务逻辑蓝图 (Business Logic)](./business.md)**
+   - **适用场景**: 当你需要修改“消息抓取”、“LLM 思考”、“自动发送逻辑”、“联系人策略”时阅读。
+   - **内容**: 核心数据流转（捕获 -> 思考 -> 执行）、MacNotificationReader 原理、AutomationEngine 原理。
+
+3. **[变更与待办日志 (Changelog & Todo)](./changelog.md)**
+   - **适用场景**: 在开始任何代码修改前阅读。
+   - **内容**: 记录了系统已知的 Bug（如 macOS 15 数据库权限问题）、最近的重构记录，防止你踩坑或重复修复。
+
+## 🧠 AI 协作守则
+1. **先查蓝图，再动手**：修改任何功能前，请确保你已经读取了 `business.md` 中对应的模块逻辑。
+2. **遵守组件规范**：前端 UI 强制使用 `shadcn/ui`，严禁手写基础组件，必须用 `pnpm dlx shadcn@latest add xxx`。
+3. **保持状态同步**：如果你完成了一次重要的 Bug 修复或功能重构，请主动更新 `.ai/changelog.md` 和对应的蓝图文档，确保下一个接手的 AI（或新窗口的你）能获取最新知识。
+</file>
+
+<file path="src/components/layout/Sidebar.tsx">
+import React from "react";
+import { Bot, Shield, Settings, MessageSquare } from "lucide-react";
+import { TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+export const Sidebar = () => {
+  return (
+    <aside className="w-64 bg-background border-r-4 border-border flex flex-col p-6 shrink-0 relative z-20 brutalist-shadow h-full overflow-y-auto">
+      <div className="flex items-center gap-3 mb-12 mt-2 p-3 bg-accent brutalist-border brutalist-shadow">
+        <div className="flex items-center justify-center w-10 h-10 bg-primary text-primary-foreground brutalist-border">
+          <Bot size={24} />
+        </div>
+        <div>
+          <h1 className="text-xl font-bold tracking-tighter text-foreground uppercase">
+            微信智代
+          </h1>
+          <p className="text-[10px] text-foreground font-bold tracking-widest uppercase">
+            AI Agent v1.0
+          </p>
+        </div>
+      </div>
+
+      <TabsList className="flex flex-col h-auto space-y-4 items-stretch bg-transparent p-0">
+        <TabsTrigger
+          value="settings"
+          className="flex items-center justify-start gap-3 px-4 py-4 w-full brutalist-border font-bold uppercase tracking-wide text-sm data-[active]:bg-primary data-[active]:text-primary-foreground data-[active]:brutalist-shadow text-foreground bg-background rounded-none"
+        >
+          <Settings size={18} />
+          全局设置
+        </TabsTrigger>
+        <TabsTrigger
+          value="contacts"
+          className="flex items-center justify-start gap-3 px-4 py-4 w-full brutalist-border font-bold uppercase tracking-wide text-sm data-[active]:bg-primary data-[active]:text-primary-foreground data-[active]:brutalist-shadow text-foreground bg-background rounded-none"
+        >
+          <MessageSquare size={18} />
+          联系人策略
+        </TabsTrigger>
+      </TabsList>
+
+      <div className="mt-auto pt-6 border-t-4 border-border text-xs text-foreground font-bold uppercase tracking-widest flex items-center gap-2 justify-center bg-accent py-3 brutalist-border brutalist-shadow">
+        <Shield size={16} className="text-foreground" />
+        本地加密运行
+      </div>
+    </aside>
+  );
+};
+</file>
+
+<file path="src/components/settings/ContactStrategy.tsx">
+import React from "react";
+import type { GlobalConfig } from "@/types";
+import { UserCheck, Sparkles, Zap, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+
+import { Input } from "@/components/ui/input";
+
+interface ContactStrategyProps {
+  config: GlobalConfig;
+  updateConfig: (config: GlobalConfig) => void;
+}
+
+export const ContactStrategy = ({ config, updateConfig }: ContactStrategyProps) => {
+  const updateContact = (idx: number, updates: Partial<typeof config.contacts[0]>) => {
+    const newContacts = [...config.contacts];
+    newContacts[idx] = { ...newContacts[idx], ...updates };
+    updateConfig({ ...config, contacts: newContacts });
+  };
+
+  const removeContact = (idx: number) => {
+    if (window.confirm(`确定要删除联系人 "${config.contacts[idx].id}" 的策略吗？此操作不可恢复。`)) {
+      const newContacts = config.contacts.filter((_, i) => i !== idx);
+      updateConfig({ ...config, contacts: newContacts });
+    }
+  };
+
+  const addContact = () => {
+    const newContact = {
+      id: `新联系人_${Date.now().toString().slice(-4)}`,
+      enabled: true,
+      mode: "semi-auto" as const,
+      prompt: "你是一个得力的助手，请根据对方的话给出专业的回复。",
+      sendStrategy: "global" as const,
+      profile: { facts: [], preferences: [], sensitive_topics: [] },
+      relationship: { relationship_state: "", tone_boundary: "", recent_context: "" }
+    };
+    updateConfig({ ...config, contacts: [...config.contacts, newContact] });
+  };
+  return (
+    <div className="space-y-12 mt-0">
+      <div className="flex items-end justify-between mb-12 border-b-4 border-border pb-6">
+        <div>
+          <h2 className="text-5xl font-black tracking-tighter text-foreground mb-4 uppercase">
+            人格矩阵.
+          </h2>
+          <p className="text-foreground font-bold tracking-wide max-w-xl bg-accent p-2 brutalist-border brutalist-shadow-sm inline-block">
+            为不同的对话对象注入专属的灵魂与处理逻辑。
+          </p>
+        </div>
+        <Button 
+          onClick={addContact}
+          className="gap-2 brutalist-shadow bg-primary text-primary-foreground brutalist-border rounded-none h-14 px-6 font-bold uppercase tracking-widest transition-none"
+        >
+          <UserCheck size={20} />
+          添加规则
+        </Button>
+      </div>
+
+      <div className="grid gap-8">
+        {config.contacts.map((contact, idx) => (
+          <Card
+            key={idx}
+            className="bg-card brutalist-border brutalist-shadow rounded-none"
+          >
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b-4 border-border bg-muted p-6">
+              <div className="flex items-center gap-6">
+                <div className="w-16 h-16 bg-accent brutalist-border flex items-center justify-center font-black text-3xl text-foreground brutalist-shadow-sm">
+                  {contact.id.charAt(0)}
+                </div>
+                <div>
+                  <Input 
+                    value={contact.id} 
+                    onChange={(e) => updateContact(idx, { id: e.target.value })}
+                    className="text-3xl font-black text-foreground uppercase bg-transparent border-none shadow-none h-auto p-0 focus-visible:ring-0 w-[300px]"
+                  />
+                  <div className="flex gap-3 mt-3">
+                    <Badge
+                      variant={contact.enabled ? "default" : "secondary"}
+                      className="rounded-none brutalist-border font-bold uppercase tracking-wider px-3 py-1 shadow-none"
+                    >
+                      {contact.enabled ? "规则激活" : "规则冻结"}
+                    </Badge>
+                    <Badge
+                      variant="outline"
+                      className="rounded-none border-2 border-border font-bold uppercase tracking-wider px-3 py-1 bg-background text-foreground shadow-none"
+                    >
+                      {contact.mode === "auto"
+                        ? "全自动执行"
+                        : "半自动确认"}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+                <div className="flex items-center gap-4">
+                  <Switch 
+                    checked={contact.enabled} 
+                    onCheckedChange={(val) => updateContact(idx, { enabled: val })}
+                    className="scale-125" 
+                  />
+                  <Button 
+                    variant="destructive" 
+                    size="icon" 
+                    className="brutalist-border rounded-none shadow-none"
+                    onClick={() => removeContact(idx)}
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
+            </CardHeader>
+            <CardContent className="p-8 space-y-8">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <Label className="flex items-center gap-2 font-bold text-lg uppercase tracking-wide">
+                    <Sparkles size={18} className="text-primary" />
+                    介入模式
+                  </Label>
+                  <Select 
+                    value={contact.mode} 
+                    onValueChange={(val: "auto" | "semi-auto") => updateContact(idx, { mode: val })}
+                  >
+                    <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
+                      <SelectValue placeholder="选择模式">
+                        {contact.mode === "auto"
+                          ? "🤖 全自动回复"
+                          : "🙋‍♂️ 半自动(弹窗候选)"}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto" label="🤖 全自动回复">
+                        🤖 全自动回复
+                      </SelectItem>
+                      <SelectItem
+                        value="semi-auto"
+                        label="🙋‍♂️ 半自动(弹窗候选)"
+                      >
+                        🙋‍♂️ 半自动(弹窗候选)
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-4">
+                  <Label className="flex items-center gap-2 font-bold text-lg uppercase tracking-wide">
+                    <Zap size={18} className="text-primary" />
+                    策略越权
+                  </Label>
+                  <Select 
+                    value={contact.sendStrategy || "global"} 
+                    onValueChange={(val: "global" | "clipboard" | "idle_send" | "force_send") => updateContact(idx, { sendStrategy: val })}
+                  >
+                    <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
+                      <SelectValue placeholder="选择策略">
+                        {contact.sendStrategy === "clipboard"
+                          ? "🔒 强制：仅复制"
+                          : contact.sendStrategy === "idle_send"
+                          ? "⏳ 强制：空闲发送"
+                          : contact.sendStrategy === "force_send"
+                          ? "⚡️ 强制：立即发送"
+                          : "🌐 继承全局设置"}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="global" label="🌐 继承全局设置">
+                        🌐 继承全局设置
+                      </SelectItem>
+                      <SelectItem value="clipboard" label="🔒 强制：仅复制">
+                        🔒 强制：仅复制
+                      </SelectItem>
+                      <SelectItem value="idle_send" label="⏳ 强制：空闲发送">
+                        ⏳ 强制：空闲发送
+                      </SelectItem>
+                      <SelectItem value="force_send" label="⚡️ 强制：立即发送">
+                        ⚡️ 强制：立即发送
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-4 pt-4 border-t-2 border-border/20">
+                <Label className="font-bold text-lg uppercase tracking-wide">
+                  人格注入与记忆隔离库 (System Prompt & Memory)
+                </Label>
+                
+                <div className="grid lg:grid-cols-2 gap-4 mb-4">
+                  <div className="bg-accent/30 brutalist-border p-4">
+                    <Label className="text-xs uppercase font-black text-muted-foreground mb-2 block">关系状态 (Relationship State)</Label>
+                    <Input 
+                      className="bg-background brutalist-border rounded-none h-10 font-bold focus-visible:ring-0" 
+                      placeholder="例如：同事、普通朋友、暧昧对象"
+                      value={contact.relationship?.relationship_state || ""}
+                      onChange={(e) => updateContact(idx, { relationship: { ...contact.relationship!, relationship_state: e.target.value }})}
+                    />
+                  </div>
+                  <div className="bg-accent/30 brutalist-border p-4">
+                    <Label className="text-xs uppercase font-black text-muted-foreground mb-2 block">边界控制 (Tone Boundary)</Label>
+                    <Input 
+                      className="bg-background brutalist-border rounded-none h-10 font-bold focus-visible:ring-0" 
+                      placeholder="例如：自然一点，不要突然太热情"
+                      value={contact.relationship?.tone_boundary || ""}
+                      onChange={(e) => updateContact(idx, { relationship: { ...contact.relationship!, tone_boundary: e.target.value }})}
+                    />
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Textarea
+                    className="min-h-[120px] bg-background brutalist-border brutalist-shadow-sm rounded-none focus-visible:ring-0 resize-none font-bold text-lg p-4 leading-relaxed text-foreground"
+                    placeholder="输入该联系人的基础系统提示词 (System Prompt)..."
+                    value={contact.prompt}
+                    onChange={(e) => updateContact(idx, { prompt: e.target.value })}
+                  />
+                  <div className="absolute right-0 bottom-0 translate-y-full pt-2 text-sm font-black uppercase tracking-widest text-muted-foreground">
+                    {contact.prompt.length} chars
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+};
+</file>
+
+<file path="src/components/settings/GlobalSettings.tsx">
+import React from "react";
+import type { GlobalConfig } from "@/types";
+import { KeyRound, Zap, Settings } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+interface GlobalSettingsProps {
+  config: GlobalConfig;
+  updateConfig: (config: GlobalConfig) => void;
+}
+
+export const GlobalSettings = ({ config, updateConfig }: GlobalSettingsProps) => {
+  return (
+    <div className="space-y-12 mt-0">
+      <div className="mb-12 border-b-4 border-border pb-6 inline-block">
+        <h2 className="text-5xl font-black tracking-tighter text-foreground mb-4 uppercase">
+          系统偏好.
+        </h2>
+        <p className="text-foreground font-bold tracking-wide max-w-xl bg-accent p-2 brutalist-border brutalist-shadow-sm inline-block">
+          配置您的大模型服务商与默认的自动化行为准则。
+        </p>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-10">
+        <Card className="bg-card brutalist-border brutalist-shadow rounded-none">
+          <CardHeader className="border-b-4 border-border bg-muted p-6">
+            <CardTitle className="flex items-center gap-3 text-2xl font-black text-foreground uppercase">
+              <div className="p-2 bg-primary text-primary-foreground brutalist-border">
+                <KeyRound size={24} />
+              </div>
+              大语言模型接入
+            </CardTitle>
+            <CardDescription className="font-bold text-foreground/80 mt-2">配置您的 API 密钥与首选模型</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-8 p-6">
+            <div className="space-y-3">
+              <Label className="font-bold text-lg uppercase tracking-wide">服务提供商 (Provider)</Label>
+              <Select
+                value={config.apiProvider}
+                onValueChange={(val: "openai" | "anthropic") =>
+                  updateConfig({ ...config, apiProvider: val })
+                }
+              >
+                <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-12 font-bold focus:ring-0">
+                  <SelectValue placeholder="选择服务商">
+                    {config.apiProvider === "openai"
+                      ? "OpenAI (ChatGPT)"
+                      : "Anthropic (Claude)"}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="brutalist-border brutalist-shadow rounded-none font-bold">
+                  <SelectItem value="openai" label="OpenAI (ChatGPT)">
+                    OpenAI (ChatGPT)
+                  </SelectItem>
+                  <SelectItem value="anthropic" label="Anthropic (Claude)">
+                    Anthropic (Claude)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="font-bold text-lg uppercase tracking-wide flex justify-between">
+                <span>请求地址 (Base URL)</span>
+                <span className="text-muted-foreground text-sm font-medium normal-case tracking-normal">可选</span>
+              </Label>
+              <Input
+                className="bg-background brutalist-border brutalist-shadow-sm rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                placeholder="例如: https://api.openai.com/v1"
+                value={config.apiUrl || ""}
+                onChange={(e) =>
+                  updateConfig({ ...config, apiUrl: e.target.value })
+                }
+              />
+              <p className="text-xs text-muted-foreground font-bold">
+                留空则使用官方默认地址。支持代理地址或私有化部署地址。
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <Label className="font-bold text-lg uppercase tracking-wide">模型标识 (Model ID)</Label>
+              <Input
+                className="bg-background brutalist-border brutalist-shadow-sm rounded-none h-12 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                placeholder="例如: gpt-4o"
+                value={config.modelName}
+                onChange={(e) =>
+                  updateConfig({ ...config, modelName: e.target.value })
+                }
+              />
+            </div>
+
+            <div className="space-y-3">
+              <Label className="font-bold text-lg uppercase tracking-wide">安全密钥 (API Key)</Label>
+              <Input
+                type="password"
+                className="bg-background brutalist-border brutalist-shadow-sm rounded-none h-12 font-mono text-lg focus-visible:ring-0 focus-visible:ring-offset-0"
+                placeholder="sk-..."
+                value={config.apiKey}
+                onChange={(e) =>
+                  updateConfig({ ...config, apiKey: e.target.value })
+                }
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-card brutalist-border brutalist-shadow rounded-none">
+          <CardHeader className="border-b-4 border-border bg-muted p-6">
+            <CardTitle className="flex items-center gap-3 text-2xl font-black text-foreground uppercase">
+              <div className="p-2 bg-primary text-primary-foreground brutalist-border">
+                <Zap size={24} />
+              </div>
+              自动化行为准则
+            </CardTitle>
+            <CardDescription className="font-bold text-foreground/80 mt-2">定义 AI 接管微信时的默认操作模式</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-8 p-6">
+            <div className="space-y-4">
+              <Label className="font-bold text-lg uppercase tracking-wide">全局默认发送策略</Label>
+              <Select
+                value={config.defaultSendStrategy}
+                onValueChange={(
+                  val: "clipboard" | "idle_send" | "force_send"
+                ) => updateConfig({ ...config, defaultSendStrategy: val })}
+              >
+                <SelectTrigger className="bg-background brutalist-border brutalist-shadow-sm w-full text-left rounded-none h-auto py-4 font-bold focus:ring-0">
+                  <SelectValue placeholder="选择策略">
+                    {config.defaultSendStrategy === "clipboard" &&
+                      "🔒 仅复制到剪贴板"}
+                    {config.defaultSendStrategy === "idle_send" &&
+                      "⏳ 空闲时自动发送"}
+                    {config.defaultSendStrategy === "force_send" &&
+                      "⚡️ 立即抢占发送"}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent className="brutalist-border brutalist-shadow rounded-none font-bold">
+                  <SelectItem
+                    value="clipboard"
+                    label="🔒 仅复制到剪贴板"
+                    className="py-3 focus:bg-secondary"
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-black text-foreground uppercase">
+                        🔒 仅复制到剪贴板
+                      </span>
+                      <span className="text-sm font-medium mt-1">
+                        最安全，不进行任何界面操作
+                      </span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem
+                    value="idle_send"
+                    label="⏳ 空闲时自动发送"
+                    className="py-3 focus:bg-primary focus:text-primary-foreground"
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-black uppercase">
+                        ⏳ 空闲时自动发送 (推荐)
+                      </span>
+                      <span className="text-sm font-medium mt-1">
+                        当鼠标键盘无操作时自动发送
+                      </span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem
+                    value="force_send"
+                    label="⚡️ 立即抢占发送"
+                    className="py-3 focus:bg-destructive focus:text-destructive-foreground"
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-black uppercase">
+                        ⚡️ 立即抢占发送
+                      </span>
+                      <span className="text-sm font-medium mt-1">
+                        可能会打断您当前的工作
+                      </span>
+                    </div>
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="bg-accent brutalist-border brutalist-shadow-sm p-5 flex gap-4 items-start">
+              <div className="mt-1 bg-background p-1 brutalist-border">
+                <Settings size={20} className="text-foreground" />
+              </div>
+              <p className="text-sm font-bold leading-relaxed text-foreground uppercase">
+                此策略将被应用于所有未单独设置策略的联系人。UI
+                自动化发送需要短暂接管鼠标焦点，请根据您的工作习惯合理选择。
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+</file>
+
+<file path="src/components/ui/badge.tsx">
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const badgeVariants = cva(
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        secondary:
+          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
+        destructive:
+          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
+        outline:
+          "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
+        ghost:
+          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function Badge({
+  className,
+  variant = "default",
+  render,
+  ...props
+}: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        className: cn(badgeVariants({ variant }), className),
+      },
+      props
+    ),
+    render,
+    state: {
+      slot: "badge",
+      variant,
+    },
+  })
+}
+
+export { Badge, badgeVariants }
+</file>
+
+<file path="src/components/ui/button.tsx">
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        outline:
+          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        ghost:
+          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        destructive:
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default:
+          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        icon: "size-8",
+        "icon-xs":
+          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm":
+          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+        "icon-lg": "size-9",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Button, buttonVariants }
+</file>
+
+<file path="src/components/ui/card.tsx">
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+function Card({
+  className,
+  size = "default",
+  ...props
+}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+  return (
+    <div
+      data-slot="card"
+      data-size={size}
+      className={cn(
+        "group/card flex flex-col gap-4 overflow-hidden rounded-xl bg-card py-4 text-sm text-card-foreground ring-1 ring-foreground/10 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn(
+        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-4 group-data-[size=sm]/card:px-3 has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-4 group-data-[size=sm]/card:[.border-b]:pb-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-title"
+      className={cn(
+        "font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("px-4 group-data-[size=sm]/card:px-3", className)}
+      {...props}
+    />
+  )
+}
+
+function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn(
+        "flex items-center rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/card:p-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardAction,
+  CardDescription,
+  CardContent,
+}
+</file>
+
+<file path="src/components/ui/input.tsx">
+import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
+
+import { cn } from "@/lib/utils"
+
+function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+  return (
+    <InputPrimitive
+      type={type}
+      data-slot="input"
+      className={cn(
+        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Input }
+</file>
+
+<file path="src/components/ui/label.tsx">
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+function Label({ className, ...props }: React.ComponentProps<"label">) {
+  return (
+    <label
+      data-slot="label"
+      className={cn(
+        "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Label }
+</file>
+
+<file path="src/components/ui/select.tsx">
+import * as React from "react";
+import { Select as SelectPrimitive } from "@base-ui/react/select";
+
+import { cn } from "@/lib/utils";
+import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
+
+const Select = SelectPrimitive.Root;
+
+function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
+  return (
+    <SelectPrimitive.Group
+      data-slot="select-group"
+      className={cn("scroll-my-1 p-1", className)}
+      {...props}
+    />
+  );
+}
+
+function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cn("flex flex-1 text-left", className)}
+      {...props}
+    />
+  );
+}
+
+function SelectTrigger({
+  className,
+  size = "default",
+  children,
+  ...props
+}: SelectPrimitive.Trigger.Props & {
+  size?: "sm" | "default";
+}) {
+  return (
+    <SelectPrimitive.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(
+        "flex w-fit items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <SelectPrimitive.Icon
+        render={
+          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+        }
+      />
+    </SelectPrimitive.Trigger>
+  );
+}
+
+function SelectContent({
+  className,
+  children,
+  side = "bottom",
+  sideOffset = 4,
+  align = "center",
+  alignOffset = 0,
+  alignItemWithTrigger = true,
+  ...props
+}: SelectPrimitive.Popup.Props &
+  Pick<
+    SelectPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+  >) {
+  return (
+    <SelectPrimitive.Portal>
+      <SelectPrimitive.Positioner
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        alignItemWithTrigger={alignItemWithTrigger}
+        className="isolate z-50"
+      >
+        <SelectPrimitive.Popup
+          data-slot="select-content"
+          data-align-trigger={alignItemWithTrigger}
+          className={cn(
+            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            className,
+          )}
+          {...props}
+        >
+          <SelectScrollUpButton />
+          <SelectPrimitive.List>{children}</SelectPrimitive.List>
+          <SelectScrollDownButton />
+        </SelectPrimitive.Popup>
+      </SelectPrimitive.Positioner>
+    </SelectPrimitive.Portal>
+  );
+}
+
+function SelectLabel({
+  className,
+  ...props
+}: SelectPrimitive.GroupLabel.Props) {
+  return (
+    <SelectPrimitive.GroupLabel
+      data-slot="select-label"
+      className={cn("px-1.5 py-1 text-xs text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function SelectItem({
+  className,
+  children,
+  ...props
+}: SelectPrimitive.Item.Props) {
+  return (
+    <SelectPrimitive.Item
+      data-slot="select-item"
+      className={cn(
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        className,
+      )}
+      {...props}
+    >
+      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
+        {children}
+      </SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator
+        render={
+          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
+        }
+      >
+        <CheckIcon className="pointer-events-none" />
+      </SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  );
+}
+
+function SelectSeparator({
+  className,
+  ...props
+}: SelectPrimitive.Separator.Props) {
+  return (
+    <SelectPrimitive.Separator
+      data-slot="select-separator"
+      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  );
+}
+
+function SelectScrollUpButton({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>) {
+  return (
+    <SelectPrimitive.ScrollUpArrow
+      data-slot="select-scroll-up-button"
+      className={cn(
+        "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    >
+      <ChevronUpIcon />
+    </SelectPrimitive.ScrollUpArrow>
+  );
+}
+
+function SelectScrollDownButton({
+  className,
+  ...props
+}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>) {
+  return (
+    <SelectPrimitive.ScrollDownArrow
+      data-slot="select-scroll-down-button"
+      className={cn(
+        "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
+      {...props}
+    >
+      <ChevronDownIcon />
+    </SelectPrimitive.ScrollDownArrow>
+  );
+}
+
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+};
+</file>
+
+<file path="src/components/ui/switch.tsx">
+"use client"
+
+import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
+
+import { cn } from "@/lib/utils"
+
+function Switch({
+  className,
+  size = "default",
+  ...props
+}: SwitchPrimitive.Root.Props & {
+  size?: "sm" | "default"
+}) {
+  return (
+    <SwitchPrimitive.Root
+      data-slot="switch"
+      data-size={size}
+      className={cn(
+        "peer group/switch relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=default]:h-[18.4px] data-[size=default]:w-[32px] data-[size=sm]:h-[14px] data-[size=sm]:w-[24px] dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:bg-primary data-unchecked:bg-input dark:data-unchecked:bg-input/80 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    >
+      <SwitchPrimitive.Thumb
+        data-slot="switch-thumb"
+        className="pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] dark:data-checked:bg-primary-foreground group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0 dark:data-unchecked:bg-foreground"
+      />
+    </SwitchPrimitive.Root>
+  )
+}
+
+export { Switch }
+</file>
+
+<file path="src/components/ui/tabs.tsx">
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+function Tabs({
+  className,
+  orientation = "horizontal",
+  ...props
+}: TabsPrimitive.Root.Props) {
+  return (
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      data-orientation={orientation}
+      className={cn(
+        "group/tabs flex gap-2 data-horizontal:flex-col",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+const tabsListVariants = cva(
+  "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+  {
+    variants: {
+      variant: {
+        default: "bg-muted",
+        line: "gap-1 bg-transparent",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function TabsList({
+  className,
+  variant = "default",
+  ...props
+}: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  return (
+    <TabsPrimitive.List
+      data-slot="tabs-list"
+      data-variant={variant}
+      className={cn(tabsListVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+  return (
+    <TabsPrimitive.Tab
+      data-slot="tabs-trigger"
+      className={cn(
+        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+        "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+        "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+  return (
+    <TabsPrimitive.Panel
+      data-slot="tabs-content"
+      className={cn("flex-1 text-sm outline-none", className)}
+      {...props}
+    />
+  )
+}
+
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+</file>
+
+<file path="src/components/ui/textarea.tsx">
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return (
+    <textarea
+      data-slot="textarea"
+      className={cn(
+        "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-transparent px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Textarea }
+</file>
+
+<file path="src/components/SemiAutoModal.tsx">
+import React, { useEffect, useState } from "react";
+import { Send, Copy, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+
+// 获取 electron ipcRenderer
+const getIpcRenderer = () => {
+  if (typeof window === "undefined") return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const win = window as any;
+  const req = win.electronRequire || win.require;
+  if (typeof req === "function") {
+    return req("electron").ipcRenderer;
+  }
+  return null;
+};
+
+const ipcRenderer = getIpcRenderer();
+
+interface ReplyRequest {
+  sender: string;
+  reply: string;
+  strategy: "clipboard" | "idle_send" | "force_send";
+}
+
+export const SemiAutoModal = () => {
+  const [request, setRequest] = useState<ReplyRequest | null>(null);
+  const [editedReply, setEditedReply] = useState("");
+
+  useEffect(() => {
+    if (!ipcRenderer) return;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const handleReply = (_: any, data: ReplyRequest) => {
+      setRequest(data);
+      setEditedReply(data.reply);
+    };
+
+    ipcRenderer.on("semi-auto-reply", handleReply);
+
+    return () => {
+      ipcRenderer.removeListener("semi-auto-reply", handleReply);
+    };
+  }, []);
+
+  if (!request) return null;
+
+  const handleSend = (overrideStrategy?: "idle_send" | "clipboard") => {
+    if (ipcRenderer) {
+      ipcRenderer.invoke("send-manual-reply", {
+        sender: request.sender,
+        replyText: editedReply,
+        strategy: overrideStrategy || request.strategy,
+      });
+    }
+    setRequest(null);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+      <div className="bg-background brutalist-border brutalist-shadow w-full max-w-lg p-6 relative">
+        <button
+          onClick={() => setRequest(null)}
+          className="absolute right-4 top-4 text-foreground/50 hover:text-foreground"
+        >
+          <X size={24} />
+        </button>
+
+        <h3 className="text-2xl font-black uppercase tracking-widest mb-2 border-b-4 border-border pb-2 inline-block">
+          半自动确认
+        </h3>
+        <p className="text-sm font-bold mt-2 mb-6 uppercase text-muted-foreground">
+          来自联系人 <span className="text-foreground bg-accent px-1">{request.sender}</span> 的新消息，AI 已生成候选回复。
+        </p>
+
+        <Textarea
+          value={editedReply}
+          onChange={(e) => setEditedReply(e.target.value)}
+          className="min-h-[160px] text-lg font-bold brutalist-border brutalist-shadow-sm rounded-none resize-none mb-6 focus-visible:ring-0"
+        />
+
+        <div className="flex justify-end gap-4">
+          <Button
+            variant="outline"
+            onClick={() => handleSend("clipboard")}
+            className="brutalist-border rounded-none h-12 font-bold uppercase tracking-wider gap-2 shadow-none hover:bg-secondary"
+          >
+            <Copy size={18} />
+            仅复制
+          </Button>
+          <Button
+            onClick={() => handleSend()}
+            className="brutalist-border brutalist-shadow bg-primary text-primary-foreground rounded-none h-12 font-bold uppercase tracking-wider gap-2 transition-none hover:bg-primary/90"
+          >
+            <Send size={18} />
+            {request.strategy === "clipboard" ? "确认 (复制)" : "确认发送"}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+</file>
+
+<file path="src/hooks/useConfig.ts">
+import { useState, useEffect } from "react";
+import type { GlobalConfig } from "../types";
+
+// 获取 electron ipcRenderer
+const getIpcRenderer = () => {
+  if (typeof window === "undefined") return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const win = window as any;
+  const req = win.electronRequire || win.require;
+  if (typeof req === "function") {
+    return req("electron").ipcRenderer;
+  }
+  return null;
+};
+
+const ipcRenderer = getIpcRenderer();
+
+const initialConfig: GlobalConfig = {
+  apiProvider: "openai",
+  apiUrl: "",
+  apiKey: "",
+  modelName: "gpt-4o",
+  defaultSendStrategy: "clipboard",
+  contacts: [],
+};
+
+export const useConfig = () => {
+  const [config, setConfig] = useState<GlobalConfig>(initialConfig);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (ipcRenderer) {
+      ipcRenderer.invoke("get-config").then((savedConfig: GlobalConfig) => {
+        if (isMounted) {
+          if (savedConfig) {
+            setConfig(savedConfig);
+          }
+          setLoading(false);
+        }
+      });
+    } else {
+      setTimeout(() => {
+        if (isMounted) setLoading(false);
+      }, 0);
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const updateConfig = (newConfig: GlobalConfig) => {
+    setConfig(newConfig);
+    if (ipcRenderer) {
+      ipcRenderer.invoke("set-config", newConfig);
+    }
+  };
+
+  return { config, updateConfig, loading };
+};
+</file>
+
+<file path="src/lib/utils.ts">
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+</file>
+
+<file path="src/main/ipc/index.js">
+import { ipcMain } from 'electron';
+import { MessageListener } from '../MessageListener.js';
+import { LLMService } from '../llmService.js';
+import { AutomationEngine } from '../AutomationEngine.js';
+
+export const defaultGlobalConfig = {
+  apiProvider: 'openai',
+  apiUrl: '',
+  apiKey: '',
+  modelName: 'gpt-4o',
+  defaultSendStrategy: 'clipboard',
+  contacts: [
+    {
+      id: '李永康',
+      enabled: true,
+      mode: 'semi-auto',
+      prompt: '你现在是我的贴身工作助手，请用专业、简练的语气回复，不要带有太多表情符号。',
+      sendStrategy: 'idle_send'
+    },
+   
+  ]
+};
+
+export function setupIpcHandlers(store) {
+  ipcMain.handle('get-config', () => {
+    return store.get('config') || defaultGlobalConfig;
+  });
+
+  ipcMain.handle('set-config', (_, newConfig) => {
+    store.set('config', newConfig);
+    return true;
+  });
+
+  ipcMain.handle('send-manual-reply', async (_, { sender, replyText, strategy }) => {
+    console.log(`[Main Process] 收到前端手动确认发送指令: 发件人: ${sender}, 策略: ${strategy}`);
+    if (strategy === 'clipboard') {
+      const { clipboard } = await import('@nut-tree/nut-js');
+      await clipboard.setContent(replyText);
+      console.log('[Main Process] (策略: 仅复制) 回复内容已安全复制到系统剪贴板。');
+    } else {
+      console.log(`[Main Process] (策略: ${strategy}) 准备执行 UI 自动化发送流程...`);
+      await AutomationEngine.sendWeChatMessage(sender, replyText);
+    }
+    return true;
+  });
+}
+
+export function setupWorkflow(store, getMainWindow) {
+  const messageListener = new MessageListener();
+  messageListener.start();
+
+  messageListener.on('message', async (msg) => {
+    console.log('\n----------------------------------------');
+    console.log(`[Main Process] 收到系统通知转发: 发件人: ${msg.sender}, 内容: ${msg.content}`);
+    
+    const config = store.get('config') || defaultGlobalConfig;
+    
+    // 查找该联系人是否在配置列表中，且已启用规则
+    const contactConfig = config.contacts.find(c => c.id === msg.sender);
+    if (!contactConfig || !contactConfig.enabled) {
+      console.log(`[Main Process] 联系人 ${msg.sender} 未配置或未启用 AI 接管，跳过。`);
+      return;
+    }
+
+    // 1. 请求大模型生成回复
+    console.log(`[Main Process] 正在请求 ${config.apiProvider} 大模型生成回复...`);
+    const replyText = await LLMService.generateReply(msg.content, msg.sender, config);
+    console.log(`[Main Process] ✨ AI 回复内容已生成: ${replyText}`);
+
+    // 2. 根据策略进行自动化发送
+    const strategy = contactConfig.sendStrategy === 'global' || !contactConfig.sendStrategy 
+      ? config.defaultSendStrategy 
+      : contactConfig.sendStrategy;
+
+    if (contactConfig.mode === 'auto') {
+      if (strategy === 'clipboard') {
+        const { clipboard } = await import('@nut-tree/nut-js');
+        await clipboard.setContent(replyText);
+        console.log('[Main Process] (策略: 仅复制) 回复内容已安全复制到系统剪贴板。');
+      } else {
+        // idle_send 和 force_send 在目前原型中统一执行直接发送
+        console.log(`[Main Process] (策略: ${strategy}) 准备执行 UI 自动化发送流程...`);
+        await AutomationEngine.sendWeChatMessage(msg.sender, replyText);
+      }
+    } else {
+      console.log('[Main Process] 半自动模式，等待用户确认...');
+      // 通过 IPC 发给渲染进程展示悬浮窗候选
+      const mainWindow = getMainWindow();
+      if (mainWindow) {
+        // 让前端弹窗展示，并将策略也一并传过去
+        mainWindow.webContents.send('semi-auto-reply', { 
+          sender: msg.sender, 
+          reply: replyText,
+          strategy: strategy
+        });
+      }
+    }
+  });
+
+  // ====== 联调测试触发 ======
+  // 可以保留或注释掉，取决于是否需要测试数据
+  setTimeout(() => {
+    messageListener.simulateMessage('李永康', '周末出来打球不？');
+  }, 5000);
+
+  return messageListener;
+}
+</file>
+
+<file path="src/main/AutomationEngine.js">
+import { exec } from 'child_process';
+import os from 'os';
+
+export class AutomationEngine {
+  /**
+   * 使用系统自动化接口，将消息发送给指定微信联系人
+   * 延迟加载 nut-js，避免一启动应用就请求辅助功能权限
+   * @param {string} contactName 联系人名称
+   * @param {string} message 要发送的消息
+   */
+  static async sendWeChatMessage(contactName, message) {
+    console.log(`[AutomationEngine] 准备发送消息给: ${contactName}`);
+    
+    try {
+      // 动态导入 nut-js
+      const { keyboard, Key, clipboard } = await import('@nut-tree/nut-js');
+      
+      // 调整键盘打字延迟，让动作更像人类，也为了等待微信 UI 响应
+      keyboard.config.autoDelayMs = 100;
+
+      const isMac = os.platform() === 'darwin';
+
+      // 1. 唤起微信窗口
+      if (isMac) {
+        exec('open -a WeChat');
+      } else {
+        console.log('[AutomationEngine] Windows 环境下假设微信可被唤醒或已在前台。');
+      }
+      
+      // 等待微信窗口弹出并获取焦点
+      await new Promise(r => setTimeout(r, 1500));
+
+      // 2. 激活搜索 (Mac: Cmd+F, Win: Ctrl+F)
+      const modifier = isMac ? Key.LeftCmd : Key.LeftControl;
+      await keyboard.pressKey(modifier, Key.F);
+      await keyboard.releaseKey(modifier, Key.F);
+      await new Promise(r => setTimeout(r, 800));
+
+      // 3. 输入联系人名称 (使用剪贴板粘贴更稳定)
+      await clipboard.setContent(contactName);
+      await keyboard.pressKey(modifier, Key.V);
+      await keyboard.releaseKey(modifier, Key.V);
+      await new Promise(r => setTimeout(r, 1500));
+
+      // 4. 按回车选中第一个联系人进入聊天界面
+      await keyboard.pressKey(Key.Enter);
+      await keyboard.releaseKey(Key.Enter);
+      await new Promise(r => setTimeout(r, 800));
+
+      // 5. 粘贴要发送的 AI 回复消息
+      await clipboard.setContent(message);
+      await keyboard.pressKey(modifier, Key.V);
+      await keyboard.releaseKey(modifier, Key.V);
+      await new Promise(r => setTimeout(r, 500));
+
+      // 6. 回车发送
+      await keyboard.pressKey(Key.Enter);
+      await keyboard.releaseKey(Key.Enter);
+      
+      console.log('[AutomationEngine] ✅ 自动化消息发送完成！');
+      return true;
+    } catch (error) {
+      console.error('[AutomationEngine] ❌ 自动化发送失败:', error);
+      return false;
+    }
+  }
+}
+</file>
+
+<file path="src/main/AutomationEngine.ts">
+import { keyboard, Key, mouse, windowManager } from '@nut-tree/nut-js';
+import { clipboard } from 'electron';
+import os from 'os';
+
+export class AutomationEngine {
+  constructor() {
+    // Configure nut-js
+    keyboard.config.autoDelayMs = 100;
+  }
+
+  async focusWeChat() {
+     // Implementation to focus WeChat window
+     // This is OS specific and can be tricky. 
+     // Using a shell command or specific window manager APIs might be needed.
+     console.log('Focusing WeChat window...');
+     if (os.platform() === 'darwin') {
+         const { exec } = await import('child_process');
+         exec('open -a WeChat');
+     }
+     // Add a slight delay to allow window to come to front
+     await new Promise(r => setTimeout(r, 500));
+  }
+
+  async searchContact(contactName: string) {
+     await this.focusWeChat();
+     
+     // Press Ctrl+F / Cmd+F
+     const modifier = os.platform() === 'darwin' ? Key.LeftSuper : Key.LeftControl;
+     
+     await keyboard.pressKey(modifier, Key.F);
+     await keyboard.releaseKey(modifier, Key.F);
+     
+     // Type contact name
+     await keyboard.type(contactName);
+     
+     // Press Enter
+     await new Promise(r => setTimeout(r, 500)); // wait for search results
+     await keyboard.type(Key.Enter);
+  }
+
+  async sendText(text: string) {
+      clipboard.writeText(text);
+      
+      // Press Ctrl+V / Cmd+V
+      const modifier = os.platform() === 'darwin' ? Key.LeftSuper : Key.LeftControl;
+      
+      await keyboard.pressKey(modifier, Key.V);
+      await keyboard.releaseKey(modifier, Key.V);
+      
+      // Press Enter
+      await new Promise(r => setTimeout(r, 100));
+      await keyboard.type(Key.Enter);
+  }
+
+  copyToClipboard(text: string) {
+      clipboard.writeText(text);
+      console.log('Copied to clipboard:', text);
+  }
+}
+</file>
+
+<file path="src/main/llmService.js">
+import OpenAI from 'openai';
+import Anthropic from '@anthropic-ai/sdk';
+
+export class LLMService {
+  /**
+   * 生成回复内容
+   * @param {string} message 对方发来的消息
+   * @param {string} contactName 对方的名字/备注
+   * @param {object} config 全局配置
+   * @returns {Promise<string>} AI 生成的回复字符串
+   */
+  static async generateReply(message, contactName, config) {
+    if (!config.apiKey) {
+      console.error('[LLMService] API Key 未配置。');
+      return '【系统提示：API Key 未配置，无法自动回复】';
+    }
+
+    // 查找该联系人的独立配置，如果没有，则使用默认的兜底 Prompt
+    const contactConfig = config.contacts.find((c) => c.id === contactName);
+    
+    // 基于 Memory Palace 架构组装的高级 Prompt
+    let systemPrompt = contactConfig?.prompt || '你是一个有用的智能助手，请简明扼要地回复我的消息。';
+    
+    if (contactConfig && contactConfig.relationship) {
+      const rel = contactConfig.relationship;
+      systemPrompt += `\n\n【记忆与边界控制 (Memory & Boundary Guard)】\n`;
+      if (rel.relationship_state) systemPrompt += `- 当前关系状态: ${rel.relationship_state}\n`;
+      if (rel.tone_boundary) systemPrompt += `- 语气边界控制: ${rel.tone_boundary}\n`;
+      systemPrompt += `请严格遵守上述关系状态和语气边界来生成回复。`;
+    }
+
+    try {
+      if (config.apiProvider === 'openai') {
+        const openaiConfig = { apiKey: config.apiKey };
+        if (config.apiUrl && config.apiUrl.trim() !== '') {
+          openaiConfig.baseURL = config.apiUrl;
+        }
+        const openai = new OpenAI(openaiConfig);
+        
+        const response = await openai.chat.completions.create({
+          model: config.modelName || 'gpt-4o',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: message }
+          ],
+          temperature: 0.7,
+        });
+
+        return response.choices[0].message.content || '';
+      } 
+      
+      if (config.apiProvider === 'anthropic') {
+        const anthropicConfig = { apiKey: config.apiKey };
+        if (config.apiUrl && config.apiUrl.trim() !== '') {
+          anthropicConfig.baseURL = config.apiUrl;
+        }
+        const anthropic = new Anthropic(anthropicConfig);
+        
+        const response = await anthropic.messages.create({
+          model: config.modelName || 'claude-3-5-sonnet-20240620',
+          system: systemPrompt,
+          messages: [
+            { role: 'user', content: message }
+          ],
+          max_tokens: 1024,
+          temperature: 0.7,
+        });
+
+        const textBlock = response.content.find(block => block.type === 'text');
+        return textBlock && textBlock.type === 'text' ? textBlock.text : '';
+      }
+    } catch (error) {
+      console.error('[LLMService] 大模型调用失败:', error);
+      return `【系统提示：大模型调用失败 - ${error.message}】`;
+    }
+
+    return '【系统提示：不支持的模型服务商】';
+  }
+}
+</file>
+
+<file path="src/main/macNotificationReader.js">
+import { execSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import initSqlJs from 'sql.js';
+import bplist from 'bplist-parser';
+import os from 'os';
+import { EventEmitter } from 'events';
+
+export class MacNotificationReader extends EventEmitter {
+  constructor() {
+    super();
+    this.timer = null;
+    this.lastRecordId = null;
+    this.dbPath = null;
+    this.SQL = null;
+  }
+
+  getDbPath() {
+    try {
+      const darwinVersion = os.release();
+      const majorVersion = parseInt(darwinVersion.split('.')[0], 10);
+      let macOSVersion = 'Unknown';
+      
+      // Darwin 内核版本与 macOS 版本映射
+      if (majorVersion === 24) macOSVersion = '15 Sequoia';
+      else if (majorVersion === 23) macOSVersion = '14 Sonoma';
+      else if (majorVersion === 22) macOSVersion = '13 Ventura';
+      else if (majorVersion === 21) macOSVersion = '12 Monterey';
+      
+      console.log(`[MacNotificationReader] 检测到系统: macOS ${macOSVersion} (Darwin ${darwinVersion})`);
+
+      const homeDir = os.homedir();
+      // macOS 15 Sequoia (及部分更新后的 Sonoma) 新路径
+      const newPath = path.join(homeDir, 'Library', 'Group Containers', 'group.com.apple.usernoted', 'db2', 'db');
+      
+      // macOS 14 Sonoma 及更早版本的路径
+      let oldPath = null;
+      try {
+        const baseDir = execSync('getconf DARWIN_USER_DIR').toString().trim();
+        oldPath = path.join(baseDir, 'com.apple.notificationcenter', 'db2', 'db');
+      } catch (e) {
+        // 忽略 getconf 失败
+      }
+
+      // 动态判断当前系统到底在使用哪个路径
+      if (fs.existsSync(newPath)) {
+        console.log(`[MacNotificationReader] 适配到新版数据库路径: ${newPath}`);
+        return newPath;
+      }
+
+      if (oldPath && fs.existsSync(oldPath)) {
+        console.log(`[MacNotificationReader] 适配到旧版数据库路径: ${oldPath}`);
+        return oldPath;
+      }
+      
+      return null;
+    } catch (e) {
+      console.error('[MacNotificationReader] 获取通知数据库路径失败:', e);
+      return null;
+    }
+  }
+
+  async start() {
+    this.dbPath = this.getDbPath();
+    if (!this.dbPath || !fs.existsSync(this.dbPath)) {
+      console.error('[MacNotificationReader] 找不到通知数据库文件，请检查系统版本。');
+      return;
+    }
+
+    try {
+      // 检查是否有读取权限（通常需要 "完全磁盘访问权限"）
+      fs.accessSync(this.dbPath, fs.constants.R_OK);
+    } catch (e) {
+      console.error('[MacNotificationReader] 没有权限读取通知数据库！请在"系统设置 -> 隐私与安全性 -> 完全磁盘访问权限"中添加当前终端或应用。');
+      this.emit('error', new Error('NO_ACCESS'));
+      return;
+    }
+
+    try {
+      this.SQL = await initSqlJs();
+      console.log('[MacNotificationReader] 启动 macOS 通知数据库轮询，路径:', this.dbPath);
+      
+      // 初始化，获取当前最新的 record ID
+      await this.poll(true);
+
+      // 每 2 秒轮询一次数据库
+      this.timer = setInterval(() => this.poll(), 2000);
+    } catch (err) {
+      console.error('[MacNotificationReader] 初始化 sql.js 失败:', err);
+    }
+  }
+
+  stop() {
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+    console.log('[MacNotificationReader] 停止轮询。');
+  }
+
+  async poll(isInit = false) {
+    let db;
+    try {
+      // 每次轮询时，将文件读入内存缓冲，避免锁定数据库导致系统通知卡顿
+      const filebuffer = fs.readFileSync(this.dbPath);
+      db = new this.SQL.Database(filebuffer);
+
+      // 查询最新 5 条微信通知记录
+      // 注意：苹果数据库中的 identifier 可能是全小写 com.tencent.xinwechat
+      // 如果使用了 Electron 套壳的微信或者不同版本，有可能是其他的，比如 com.tencent.xinWeChat
+      const query = `
+        SELECT record.rec_id, record.data
+        FROM record
+        JOIN app ON record.app_id = app.app_id
+        WHERE LOWER(app.identifier) LIKE '%wechat%' OR LOWER(app.identifier) LIKE '%tencent%'
+        ORDER BY record.delivered_date DESC
+        LIMIT 5
+      `;
+
+      const res = db.exec(query);
+
+      if (res.length > 0 && res[0].values.length > 0) {
+        const rows = res[0].values; // [[rec_id, data], ...]
+        const latestRecId = rows[0][0];
+
+        if (isInit) {
+          this.lastRecordId = latestRecId;
+          return;
+        }
+
+        // 提取新消息，按 rec_id 升序排列（先发的最先处理）
+        const newMessages = [];
+        for (const row of rows) {
+          const recId = row[0];
+          const dataBlob = row[1];
+          
+          if (recId <= this.lastRecordId) break;
+
+          try {
+            // 解析 bplist
+            const parsed = await bplist.parseBuffer(Buffer.from(dataBlob));
+            const notifData = parsed[0];
+            
+            // macOS 通知 bplist 的标准结构
+            const req = notifData.req;
+            if (req) {
+              const title = req.titl; // 发件人/群名
+              const body = req.body;  // 消息内容
+              if (title && body) {
+                newMessages.unshift({ sender: title, content: body, recId });
+              }
+            }
+          } catch (e) {
+            console.error('[MacNotificationReader] 解析通知 bplist 数据失败:', e);
+          }
+        }
+
+        if (newMessages.length > 0) {
+          this.lastRecordId = latestRecId; // 更新游标
+          for (const msg of newMessages) {
+            this.emit('message', msg);
+          }
+        }
+      }
+    } catch (error) {
+      console.error('[MacNotificationReader] 轮询数据库失败:', error);
+    } finally {
+      if (db) {
+        db.close();
+      }
+    }
+  }
+}
+</file>
+
+<file path="src/main/MessageListener.js">
+import { EventEmitter } from 'events';
+import { exec } from 'child_process';
+import os from 'os';
+
+export class MessageListener extends EventEmitter {
+  constructor() {
+    super();
+    this.isListening = false;
+    this.childProcess = null;
+  }
+
+  async start() {
+    if (this.isListening) return;
+    this.isListening = true;
+    console.log('[MessageListener] 开始监听系统通知...');
+
+    if (os.platform() === 'darwin') {
+      // macOS: 使用 SQLite 轮询通知中心
+      const { MacNotificationReader } = await import('./macNotificationReader.js');
+      this.reader = new MacNotificationReader();
+
+      this.reader.on('message', (msg) => {
+         console.log(`\n[MessageListener 捕获] 抓取到微信通知 -> 发件人: ${msg.sender}, 内容: ${msg.content}`);
+         this.emit('message', {
+           sender: msg.sender,
+           content: msg.content,
+           timestamp: Date.now()
+         });
+      });
+
+      this.reader.on('error', (err) => {
+        if (err.message === 'NO_ACCESS') {
+           console.warn('\n======================================================');
+           console.warn('[警告] 无法读取 macOS 通知中心数据库！');
+           console.warn('你需要给当前终端（或者打包后的应用）授予"完全磁盘访问权限"。');
+           console.warn('路径：系统设置 -> 隐私与安全性 -> 完全磁盘访问权限');
+           console.warn('======================================================\n');
+        }
+      });
+
+      await this.reader.start();
+      
+    } else if (os.platform() === 'win32') {
+       console.log('[MessageListener] Windows 环境下需要调用 WinRT API 监听 Action Center。');
+    }
+  }
+
+  stop() {
+    if (this.reader && typeof this.reader.stop === 'function') {
+      this.reader.stop();
+      this.reader = null;
+    }
+    this.isListening = false;
+    console.log('[MessageListener] 停止监听系统通知。');
+  }
+
+  /**
+   * 模拟接收到微信消息（用于联调和测试）
+   */
+  simulateMessage(sender, content) {
+     console.log(`[MessageListener] 模拟收到微信消息 -> 发件人: ${sender}, 内容: ${content}`);
+     this.emit('message', {
+       sender,
+       content,
+       timestamp: Date.now()
+     });
+  }
+}
+</file>
+
+<file path="src/main/MessageListener.ts">
+import notifier from 'node-notifier';
+import { ipcMain } from 'electron';
+import { exec } from 'child_process';
+import os from 'os';
+
+export class MessageListener {
+  constructor() {
+    this.listen();
+  }
+
+  listen() {
+    if (os.platform() === 'darwin') {
+      // macOS notification listening logic using log stream
+      const logStreamCommand = 'log stream --predicate \'process == "WeChat"\' --info';
+      
+      const child = exec(logStreamCommand);
+      
+      child.stdout?.on('data', (data) => {
+         const logLine = data.toString();
+         // Basic heuristic to parse message notification logs on macOS.
+         // This is highly dependent on WeChat version and macOS version.
+         if (logLine.includes('notification') || logLine.includes('message')) {
+            // Placeholder logic to extract sender and content
+            console.log('Potential WeChat Notification detected on macOS:', logLine);
+            // In a real scenario, more robust regex or AppleScript might be needed.
+         }
+      });
+      
+      child.stderr?.on('data', (data) => {
+        console.error('macOS log stream error:', data);
+      });
+      
+    } else if (os.platform() === 'win32') {
+       // Windows notification listening logic
+       // Using powershell or specific Windows APIs to listen to Action Center is complex
+       // A common workaround is to use UI Automation or periodically check for toast windows
+       console.log('Windows notification listening initialized.');
+    }
+  }
+
+  // Fallback / Test method to simulate a message
+  simulateMessage(sender: string, content: string) {
+     console.log(`Simulating message from ${sender}: ${content}`);
+     // This would trigger the LLM and UI logic
+  }
+}
+</file>
+
+<file path="src/types/index.ts">
+export interface MemoryProfile {
+  facts: string[];
+  preferences: string[];
+  sensitive_topics: string[];
+}
+
+export interface RelationshipState {
+  relationship_state: string;
+  tone_boundary: string;
+  recent_context: string;
+}
+
+export interface ContactConfig {
+  id: string; // 联系人名称/备注
+  enabled: boolean;
+  mode: 'auto' | 'semi-auto';
+  prompt: string; // 基础 System Prompt
+  sendStrategy?: 'global' | 'clipboard' | 'idle_send' | 'force_send';
+  // 基于 Memory Palace 架构引入的高级记忆属性
+  profile?: MemoryProfile;
+  relationship?: RelationshipState;
+}
+
+export interface GlobalConfig {
+  apiProvider: 'openai' | 'anthropic';
+  apiUrl?: string; // 自定义请求地址（例如代理或私有化部署地址）
+  apiKey: string;
+  modelName: string;
+  defaultSendStrategy: 'clipboard' | 'idle_send' | 'force_send';
+  contacts: ContactConfig[];
+}
+
+export interface MessageEvent {
+  sender: string;
+  content: string;
+  timestamp: number;
+}
+</file>
+
+<file path="src/App.tsx">
+import React from "react";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+
+import { useConfig } from "./hooks/useConfig";
+import { Sidebar } from "./components/layout/Sidebar";
+import { GlobalSettings } from "./components/settings/GlobalSettings";
+import { ContactStrategy } from "./components/settings/ContactStrategy";
+import { SemiAutoModal } from "./components/SemiAutoModal";
+
+export default function App() {
+  const { config, updateConfig, loading } = useConfig();
+
+  if (loading) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-background text-muted-foreground">
+        <span className="w-2 h-2 rounded-full bg-primary animate-pulse mr-2" />
+        正在加载配置...
+      </div>
+    );
+  }
+
+  return (
+    <Tabs orientation="vertical" defaultValue="settings" className="flex h-screen w-full bg-background text-foreground font-sans overflow-hidden">
+      {/* Left Sidebar Navigation */}
+      <Sidebar />
+
+      {/* Right Main Content Area */}
+      <main className="flex-1 overflow-y-auto bg-background scroll-smooth border-l-4 border-border relative h-full">
+        <div className="p-8 lg:p-12 max-w-5xl mx-auto w-full min-h-full">
+          <div className="flex justify-end mb-8 relative z-20">
+            <div className="inline-flex items-center gap-3 text-sm font-black uppercase tracking-widest text-foreground bg-accent px-4 py-2 brutalist-border brutalist-shadow">
+              <span className="w-2.5 h-2.5 bg-foreground animate-pulse brutalist-border" />
+              系统运行中
+            </div>
+          </div>
+
+          {/* Settings Content */}
+          <TabsContent value="settings" className="m-0 border-none p-0 outline-none">
+            <GlobalSettings config={config} updateConfig={updateConfig} />
+          </TabsContent>
+
+          {/* Contacts Content */}
+          <TabsContent value="contacts" className="m-0 border-none p-0 outline-none">
+            <ContactStrategy config={config} updateConfig={updateConfig} />
+          </TabsContent>
+        </div>
+      </main>
+
+      {/* 半自动模式消息弹窗 */}
+      <SemiAutoModal />
+    </Tabs>
+  );
+}
+</file>
+
+<file path="src/index.css">
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Bold Brutalist Aesthetic - High Contrast Monochrome */
+  --background: oklch(0.98 0 0); /* Pure White */
+  --foreground: oklch(0.1 0 0); /* Near Black */
+  
+  --card: oklch(0.98 0 0);
+  --card-foreground: oklch(0.1 0 0);
+  
+  --popover: oklch(0.98 0 0);
+  --popover-foreground: oklch(0.1 0 0);
+  
+  /* Electric Blue for Primary Actions */
+  --primary: oklch(0.6 0.25 250);
+  --primary-foreground: oklch(0.98 0 0);
+  
+  --secondary: oklch(0.9 0 0);
+  --secondary-foreground: oklch(0.1 0 0);
+  
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  
+  --accent: oklch(0.85 0.15 80); /* Bright Yellow */
+  --accent-foreground: oklch(0.1 0 0);
+  
+  --destructive: oklch(0.6 0.25 20); /* Intense Red */
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: oklch(0.1 0 0); /* Pure Black Borders */
+  --input: oklch(0.1 0 0);
+  --ring: oklch(0.6 0.25 250);
+  
+  --radius: 0px; /* Sharp Edges */
+  
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  /* Dot Grid Pattern */
+  background-image: radial-gradient(var(--color-border) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+@layer utilities {
+  .brutalist-shadow {
+    box-shadow: 4px 4px 0px 0px var(--color-border);
+  }
+
+  .brutalist-border {
+    border: 2px solid var(--color-border);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+</file>
+
+<file path="src/main.tsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="Agents.md">
+# AI Agents 约束与规范
+
+## 前端组件规范
+
+为了保证项目的 UI 组件质量、可维护性以及一致性，所有前端基础组件**必须**遵守以下约束：
+
+1. **强制使用 shadcn/ui**：本项目的基础 UI 组件库指定为 shadcn/ui。
+2. **下载方式**：禁止手动从零编写基础组件（如 Button、Input、Dialog 等）。所有基础组件必须使用 `pnpm dlx` 命令行工具从 shadcn/ui 官方拉取。
+   - 例如：`pnpm dlx shadcn@latest add button` 或 `pnpm dlx shadcn@latest add alert`
+3. **禁止擅自魔改基础结构**：通过 pnpm dlx 下载到本地 `components/ui` 目录下的组件，除非有明确的业务特殊需求，否则尽量保持其原生结构，仅通过 Tailwind CSS 类名调整样式。
+</file>
+
+<file path="components.json">
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}
+</file>
+
+<file path="eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      globals: globals.browser,
+    },
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      '@typescript-eslint/no-unused-vars': 'off'
+    }
+  },
+])
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wechat-ai-assistant</title>
+    <script>
+      // 暴露 electron require 给 renderer，避免被 vite 拦截
+      if (typeof require !== 'undefined') {
+        window.electronRequire = require;
+      }
+    </script>
+  </head>
+  <body class="w-full h-full m-0 p-0 overflow-hidden">
+    <div id="root" class="w-full h-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="knip.json">
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "ignore": ["src/components/ui/**",".agents/**"]
+}
+</file>
+
+<file path="main.js">
+import { app, BrowserWindow, screen, dialog, Tray, Menu } from 'electron';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import isDev from 'electron-is-dev';
+import Store from 'electron-store';
+import { setupIpcHandlers, setupWorkflow } from './src/main/ipc/index.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const store = new Store();
+let mainWindow;
+let messageListener;
+let tray = null;
+let isQuitting = false;
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
+    width: 900,
+    height: 700,
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false, // For simplicity in this demo, enable node in renderer
+    },
+  });
+
+  if (isDev) {
+    mainWindow.loadURL('http://localhost:5173');
+    mainWindow.webContents.openDevTools();
+  } else {
+    mainWindow.loadFile(path.join(__dirname, 'build', 'index.html'));
+  }
+
+  // 拦截关闭事件
+  mainWindow.on('close', (event) => {
+    if (isQuitting) {
+      // 如果是真的在退出（例如托盘菜单点击了退出，或者按下了 Cmd+Q），则正常关闭
+      return;
+    }
+
+    // 在 Windows 和 Mac 上都处理关闭逻辑
+    const closeBehavior = store.get('closeBehavior');
+
+    if (closeBehavior === 'minimize') {
+      // 已经记住最小化到托盘
+      event.preventDefault();
+      mainWindow.hide();
+      return;
+    } else if (closeBehavior === 'quit') {
+      // 已经记住直接退出
+      return; // 正常走关闭流程
+    }
+
+    // 没有记住选择，弹窗询问
+    event.preventDefault();
+    dialog.showMessageBox(mainWindow, {
+      type: 'question',
+      buttons: ['最小化到系统托盘', '直接退出应用', '取消'],
+      defaultId: 0,
+      cancelId: 2,
+      title: '确认退出',
+      message: '您点击了关闭按钮',
+      detail: '是否希望将应用最小化到系统托盘以保持微信消息监听？',
+      checkboxLabel: '记住我的选择，不再询问',
+      checkboxChecked: false,
+    }).then(({ response, checkboxChecked }) => {
+      if (response === 2) {
+        // 取消
+        return;
+      }
+
+      const behavior = response === 0 ? 'minimize' : 'quit';
+      
+      if (checkboxChecked) {
+        store.set('closeBehavior', behavior);
+      }
+
+      if (behavior === 'minimize') {
+        mainWindow.hide();
+      } else {
+        isQuitting = true;
+        app.quit();
+      }
+    });
+  });
+}
+
+async function createTray() {
+  // 注意：在实际生产环境中，你需要准备一个托盘图标，例如 icon.png
+  // 这里暂时用一个空的 NativeImage 占位，避免报错
+  // const iconPath = path.join(__dirname, 'assets', 'tray-icon.png');
+  // tray = new Tray(iconPath);
+  
+  // 简易处理：如果没有图标，Electron 会报异常。但作为脚手架，我们可以稍后放入图标
+  // 由于我们目前没有图片文件，在 Mac 上使用系统内置图标作为权宜之计，Windows 上可能不可见
+  try {
+    const { nativeImage } = await import('electron');
+    const icon = nativeImage.createEmpty();
+    tray = new Tray(icon);
+    
+    const contextMenu = Menu.buildFromTemplate([
+      { label: '打开主界面', click: () => mainWindow.show() },
+      { type: 'separator' },
+      { 
+        label: '退出', 
+        click: () => {
+          isQuitting = true;
+          app.quit();
+        } 
+      }
+    ]);
+    
+    tray.setToolTip('微信智代 AI Assistant');
+    tray.setContextMenu(contextMenu);
+
+    tray.on('click', () => {
+      mainWindow.show();
+    });
+  } catch(e) {
+    console.warn('托盘创建失败（可能缺少图标文件）:', e);
+  }
+}
+
+app.whenReady().then(async () => {
+  createWindow();
+  await createTray();
+
+  // 打印配置保存路径
+  console.log('====== 核心配置文件保存路径 ======');
+  console.log(store.path);
+  console.log('==================================');
+
+  // Setup IPC Handlers (Data Storage)
+  setupIpcHandlers(store);
+
+  // Setup System Notification Listener and Automation Workflow
+  messageListener = setupWorkflow(store, () => mainWindow);
+
+  app.on('activate', function () {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    } else if (mainWindow) {
+      mainWindow.show();
+    }
+  });
+});
+
+// 在 macOS 上，Cmd+Q 会触发 before-quit
+app.on('before-quit', () => {
+  isQuitting = true;
+});
+
+app.on('window-all-closed', function () {
+  if (messageListener) {
+    messageListener.stop();
+  }
+  // 在 Windows 下，如果最后一个窗口被关闭（且不是因为最小化到托盘），就退出
+  if (process.platform !== 'darwin') app.quit();
+});
+</file>
+
+<file path="package.json">
+{
+  "name": "wechat-ai-assistant",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently -k \"cross-env BROWSER=none vite\" \"npm run electron:serve\"",
+    "build": "tsc -b && vite build && electron-builder",
+    "electron:serve": "wait-on tcp:5173 && electron . --no-sandbox",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.95.2",
+    "@base-ui/react": "^1.4.1",
+    "@fontsource-variable/geist": "^5.2.8",
+    "@nut-tree/nut-js": "^3.1.2",
+    "@tailwindcss/vite": "^4.3.0",
+    "axios": "^1.16.0",
+    "bplist-parser": "^0.3.2",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "electron-is-dev": "^3.0.1",
+    "electron-store": "^11.0.2",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.14.0",
+    "node-notifier": "^10.0.1",
+    "openai": "^6.37.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "shadcn": "^4.7.0",
+    "sql.js": "^1.14.1",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^42.0.1",
+    "electron-builder": "^26.8.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "wait-on": "^9.0.10"
+  }
+}
+</file>
+
+<file path="README.md">
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+</file>
+
+<file path="skills-lock.json">
+{
+  "version": 1,
+  "skills": {
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+    },
+    "smart-requirement-manager": {
+      "source": "tianyu0919/skills",
+      "sourceType": "github",
+      "computedHash": "86a244affdbd69e42957097fb1853901ed99cbc7b0a6caafff5645fb4c04c7c6"
+    }
+  }
+}
+</file>
+
+<file path="test_db.js">
+import fs from 'fs';
+import initSqlJs from 'sql.js';
+import os from 'os';
+import path from 'path';
+import bplist from 'bplist-parser';
+
+async function dump() {
+    const dbPath = path.join(os.homedir(), 'Library', 'Group Containers', 'group.com.apple.usernoted', 'db2', 'db');
+    const filebuffer = fs.readFileSync(dbPath);
+    const SQL = await initSqlJs();
+    const db = new SQL.Database(filebuffer);
+    
+    const query = `
+        SELECT record.rec_id, app.identifier, record.data, record.delivered_date
+        FROM record
+        JOIN app ON record.app_id = app.app_id
+        WHERE LOWER(app.identifier) = 'com.tencent.xinwechat'
+        ORDER BY record.delivered_date DESC
+        LIMIT 5
+      `;
+    const res = db.exec(query);
+    console.log("WeChat notifications:");
+    if (res.length > 0) {
+        for (const row of res[0].values) {
+            console.log("ID:", row[0], "Date:", row[3]);
+            try {
+                const parsed = await bplist.parseBuffer(Buffer.from(row[2]));
+                console.log(JSON.stringify(parsed[0].req, null, 2));
+            } catch(e) {
+                console.log("bplist parse error:", e.message);
+            }
+        }
+    } else {
+        console.log("No WeChat notifications found in the database.");
+    }
+}
+dump();
+</file>
+
+<file path="tsconfig.app.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
+</file>
+
+<file path="tsconfig.json">
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+</file>
+
+<file path="tsconfig.node.json">
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts"]
+}
+</file>
+
+<file path="vite.config.ts">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import path from "path"
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  base: './',
+  build: {
+    outDir: 'build'
+  }
+})
+</file>
+
+</files>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+    },
+    "smart-requirement-manager": {
+      "source": "tianyu0919/skills",
+      "sourceType": "github",
+      "computedHash": "86a244affdbd69e42957097fb1853901ed99cbc7b0a6caafff5645fb4c04c7c6"
+    }
+  }
+}

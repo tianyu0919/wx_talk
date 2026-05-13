@@ -1,0 +1,8 @@
+# AI Assistant Initialization Rule
+
+When you start a new conversation or are asked to analyze the project, you MUST automatically read the following files to gain context:
+1. `.ai/ai_blueprint.md` - The strict technical architecture, routing map, and IPC contracts.
+2. `.ai/repomix-context.xml` - (Optional) Read this file if you need the full source code context packed in one file.
+
+Do not guess the architecture. Rely strictly on the blueprint.
+If you update any core logic, you MUST update `.ai/ai_blueprint.md` to reflect the new IPC channels, hooks, or directory structure.

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wechat-ai-assistant</title>
+    <script>
+      // 暴露 electron require 给 renderer，避免被 vite 拦截
+      if (typeof require !== 'undefined') {
+        window.electronRequire = require;
+      }
+    </script>
+  </head>
+  <body class="w-full h-full m-0 p-0 overflow-hidden">
+    <div id="root" class="w-full h-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
