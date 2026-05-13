@@ -1,0 +1,57 @@
+.npmrc
+  21567716709d7494 1 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a0434fbc8d0e4501921f552","tool_type":"agent","tool_id":"Write","line_ranges":[{"Single":1}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "9e8a9344617e50ccdbf213837514ca0eb31ad4ae",
+  "prompts": {
+    "21567716709d7494": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a0434d7c8d0e4501921f542",
+        "model": "gemini-3.1-pro__dev"
+      },
+      "human_author": "Tianyu0919 <1141049271@qq.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 0,
+      "accepted_lines": 1,
+      "overriden_lines": 0
+    }
+  },
+  "attestation_metadata": {
+    ".npmrc": [
+      {
+        "hash": "21567716709d7494",
+        "line_ranges": [
+          {
+            "Single": 1
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a0434fbc8d0e4501921f552",
+            "tool_type": "agent",
+            "tool_id": "Write",
+            "line_ranges": [
+              {
+                "Single": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "21567716709d7494": {
+      "tool": "trae",
+      "conversation_id": "6a0434d7c8d0e4501921f542",
+      "session_id": "6a0434d7c8d0e4501921f542",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
