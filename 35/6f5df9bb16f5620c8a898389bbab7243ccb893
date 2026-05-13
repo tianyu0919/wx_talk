@@ -1,0 +1,944 @@
+src/types/index.ts
+  62e8f3dfbed955b9 31-33 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[31,33]}]}]}
+src/components/MemoryReviewModal.tsx
+  62e8f3dfbed955b9 1-78 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[1,78]}]}]}
+src/main/MemoryManager.ts
+  62e8f3dfbed955b9 1-124 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[1,124]}]}]}
+package.json
+  62e8f3dfbed955b9 19,31 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":19},{"Single":31}]}]}
+src/main/MessageListener.ts
+  62e8f3dfbed955b9 1-10,13-42,45-118,123-130 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[1,10]},{"Range":[13,42]},{"Range":[45,118]},{"Range":[123,130]}]}]}
+src/components/settings/ContactStrategy.tsx
+  62e8f3dfbed955b9 1,41-46,73,77,79,84,86,97,191-195,221-226 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":1},{"Range":[41,46]},{"Single":73},{"Single":77},{"Single":79},{"Single":84},{"Single":86},{"Single":97},{"Range":[191,195]},{"Range":[221,226]}]}]}
+prisma.config.ts
+  62e8f3dfbed955b9 10 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":10}]}]}
+src/main/AutomationEngine.ts
+  62e8f3dfbed955b9 3-4,6,8,12,21-45,49-59,62-89 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[3,4]},{"Single":6},{"Single":8},{"Single":12},{"Range":[21,45]},{"Range":[49,59]},{"Range":[62,89]}]}]}
+src/components/SemiAutoModal.tsx
+  62e8f3dfbed955b9 1 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":1}]}]}
+prisma/schema.prisma
+  62e8f3dfbed955b9 5-47 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[5,47]}]}]}
+src/main/ipc/index.js
+  62e8f3dfbed955b9 5-6,8,15-17,61-75,82-84,89-91 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[5,6]},{"Single":8},{"Range":[15,17]},{"Range":[61,75]},{"Range":[82,84]},{"Range":[89,91]}]}]}
+src/main/llmService.js
+  62e8f3dfbed955b9 32,82-170 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":32},{"Range":[82,170]}]}]}
+src/main/database.ts
+  62e8f3dfbed955b9 1-113 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[1,113]}]}]}
+src/App.tsx
+  62e8f3dfbed955b9 8,51-53 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":8},{"Range":[51,53]}]}]}
+src/hooks/useConfig.ts
+  62e8f3dfbed955b9 1,31-32,54,56-59,61-76 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":1},{"Range":[31,32]},{"Single":54},{"Range":[56,59]},{"Range":[61,76]}]}]}
+src/components/settings/GlobalSettings.tsx
+  62e8f3dfbed955b9 2,53-54,153-155,225-286 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":2},{"Range":[53,54]},{"Range":[153,155]},{"Range":[225,286]}]}]}
+src/main/AutomationEngine.js
+  62e8f3dfbed955b9 3-6,23,31-37,39-92,94-96,98-101,103-105,111-116 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Range":[3,6]},{"Single":23},{"Range":[31,37]},{"Range":[39,92]},{"Range":[94,96]},{"Range":[98,101]},{"Range":[103,105]},{"Range":[111,116]}]}]}
+tsconfig.app.json
+  62e8f3dfbed955b9 3,5 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a04517ec8d0e4501921f8c7","tool_type":"agent","tool_id":"SearchReplace","line_ranges":[{"Single":3},{"Single":5}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "356f5df9bb16f5620c8a898389bbab7243ccb893",
+  "prompts": {
+    "62e8f3dfbed955b9": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a0432cfc8d0e4501921f4db",
+        "model": "gemini-3.1-pro__dev"
+      },
+      "human_author": "Tianyu0919 <1141049271@qq.com>",
+      "messages": [],
+      "total_additions": 1105,
+      "total_deletions": 370,
+      "accepted_lines": 877,
+      "overriden_lines": 0
+    }
+  },
+  "attestation_metadata": {
+    "package.json": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 19
+          },
+          {
+            "Single": 31
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 19
+              },
+              {
+                "Single": 31
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "prisma.config.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 10
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 10
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "prisma/schema.prisma": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              5,
+              47
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  5,
+                  47
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/App.tsx": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 8
+          },
+          {
+            "Range": [
+              51,
+              53
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 8
+              },
+              {
+                "Range": [
+                  51,
+                  53
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/components/MemoryReviewModal.tsx": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              1,
+              78
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  1,
+                  78
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/components/SemiAutoModal.tsx": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 1
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/components/settings/ContactStrategy.tsx": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 1
+          },
+          {
+            "Range": [
+              41,
+              46
+            ]
+          },
+          {
+            "Single": 73
+          },
+          {
+            "Single": 77
+          },
+          {
+            "Single": 79
+          },
+          {
+            "Single": 84
+          },
+          {
+            "Single": 86
+          },
+          {
+            "Single": 97
+          },
+          {
+            "Range": [
+              191,
+              195
+            ]
+          },
+          {
+            "Range": [
+              221,
+              226
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 1
+              },
+              {
+                "Range": [
+                  41,
+                  46
+                ]
+              },
+              {
+                "Single": 73
+              },
+              {
+                "Single": 77
+              },
+              {
+                "Single": 79
+              },
+              {
+                "Single": 84
+              },
+              {
+                "Single": 86
+              },
+              {
+                "Single": 97
+              },
+              {
+                "Range": [
+                  191,
+                  195
+                ]
+              },
+              {
+                "Range": [
+                  221,
+                  226
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/components/settings/GlobalSettings.tsx": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 2
+          },
+          {
+            "Range": [
+              53,
+              54
+            ]
+          },
+          {
+            "Range": [
+              153,
+              155
+            ]
+          },
+          {
+            "Range": [
+              225,
+              286
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 2
+              },
+              {
+                "Range": [
+                  53,
+                  54
+                ]
+              },
+              {
+                "Range": [
+                  153,
+                  155
+                ]
+              },
+              {
+                "Range": [
+                  225,
+                  286
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/hooks/useConfig.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 1
+          },
+          {
+            "Range": [
+              31,
+              32
+            ]
+          },
+          {
+            "Single": 54
+          },
+          {
+            "Range": [
+              56,
+              59
+            ]
+          },
+          {
+            "Range": [
+              61,
+              76
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 1
+              },
+              {
+                "Range": [
+                  31,
+                  32
+                ]
+              },
+              {
+                "Single": 54
+              },
+              {
+                "Range": [
+                  56,
+                  59
+                ]
+              },
+              {
+                "Range": [
+                  61,
+                  76
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/AutomationEngine.js": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              3,
+              6
+            ]
+          },
+          {
+            "Single": 23
+          },
+          {
+            "Range": [
+              31,
+              37
+            ]
+          },
+          {
+            "Range": [
+              39,
+              92
+            ]
+          },
+          {
+            "Range": [
+              94,
+              96
+            ]
+          },
+          {
+            "Range": [
+              98,
+              101
+            ]
+          },
+          {
+            "Range": [
+              103,
+              105
+            ]
+          },
+          {
+            "Range": [
+              111,
+              116
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  3,
+                  6
+                ]
+              },
+              {
+                "Single": 23
+              },
+              {
+                "Range": [
+                  31,
+                  37
+                ]
+              },
+              {
+                "Range": [
+                  39,
+                  92
+                ]
+              },
+              {
+                "Range": [
+                  94,
+                  96
+                ]
+              },
+              {
+                "Range": [
+                  98,
+                  101
+                ]
+              },
+              {
+                "Range": [
+                  103,
+                  105
+                ]
+              },
+              {
+                "Range": [
+                  111,
+                  116
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/AutomationEngine.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              3,
+              4
+            ]
+          },
+          {
+            "Single": 6
+          },
+          {
+            "Single": 8
+          },
+          {
+            "Single": 12
+          },
+          {
+            "Range": [
+              21,
+              45
+            ]
+          },
+          {
+            "Range": [
+              49,
+              59
+            ]
+          },
+          {
+            "Range": [
+              62,
+              89
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "Single": 6
+              },
+              {
+                "Single": 8
+              },
+              {
+                "Single": 12
+              },
+              {
+                "Range": [
+                  21,
+                  45
+                ]
+              },
+              {
+                "Range": [
+                  49,
+                  59
+                ]
+              },
+              {
+                "Range": [
+                  62,
+                  89
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/MemoryManager.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              1,
+              124
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  1,
+                  124
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/MessageListener.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              1,
+              10
+            ]
+          },
+          {
+            "Range": [
+              13,
+              42
+            ]
+          },
+          {
+            "Range": [
+              45,
+              118
+            ]
+          },
+          {
+            "Range": [
+              123,
+              130
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "Range": [
+                  13,
+                  42
+                ]
+              },
+              {
+                "Range": [
+                  45,
+                  118
+                ]
+              },
+              {
+                "Range": [
+                  123,
+                  130
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/database.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              1,
+              113
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  1,
+                  113
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/ipc/index.js": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              5,
+              6
+            ]
+          },
+          {
+            "Single": 8
+          },
+          {
+            "Range": [
+              15,
+              17
+            ]
+          },
+          {
+            "Range": [
+              61,
+              75
+            ]
+          },
+          {
+            "Range": [
+              82,
+              84
+            ]
+          },
+          {
+            "Range": [
+              89,
+              91
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "Single": 8
+              },
+              {
+                "Range": [
+                  15,
+                  17
+                ]
+              },
+              {
+                "Range": [
+                  61,
+                  75
+                ]
+              },
+              {
+                "Range": [
+                  82,
+                  84
+                ]
+              },
+              {
+                "Range": [
+                  89,
+                  91
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/main/llmService.js": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 32
+          },
+          {
+            "Range": [
+              82,
+              170
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 32
+              },
+              {
+                "Range": [
+                  82,
+                  170
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "src/types/index.ts": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Range": [
+              31,
+              33
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Range": [
+                  31,
+                  33
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tsconfig.app.json": [
+      {
+        "hash": "62e8f3dfbed955b9",
+        "line_ranges": [
+          {
+            "Single": 3
+          },
+          {
+            "Single": 5
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a04517ec8d0e4501921f8c7",
+            "tool_type": "agent",
+            "tool_id": "SearchReplace",
+            "line_ranges": [
+              {
+                "Single": 3
+              },
+              {
+                "Single": 5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "62e8f3dfbed955b9": {
+      "tool": "trae",
+      "conversation_id": "6a0432cfc8d0e4501921f4db",
+      "session_id": "6a0432cfc8d0e4501921f4db",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
