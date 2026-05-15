@@ -10,6 +10,12 @@
       "source": "tianyu0919/skills",
       "sourceType": "github",
       "computedHash": "86a244affdbd69e42957097fb1853901ed99cbc7b0a6caafff5645fb4c04c7c6"
+    },
+    "smart-requirement-workflow": {
+      "source": "tianyu0919/skills",
+      "sourceType": "github",
+      "skillPath": "smart-requirement-workflow/SKILL.md",
+      "computedHash": "31339cc81831218d4d92b0e444c4c92f9aff687edb3aad443b1b2b70722d06a5"
     }
   }
 }
